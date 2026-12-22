@@ -8,6 +8,6 @@ Built with Next.js and Tailwind CSS. Deployed on Cloudflare Pages.
 
 - **Framework**: Next.js (App Router)
 - **Styling**: Tailwind CSS
-- **Fonts**: Overpass, and Doto for the LED display
+- **Fonts**: Helvetica (Arimo where it isn't installed), and Doto for the LED display
 - **Deployment**: Cloudflare Pages
 

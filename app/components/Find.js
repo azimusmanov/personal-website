@@ -17,7 +17,9 @@ export default function Find({ children }) {
       frame = 0;
       const display = document.querySelector(".find").getBoundingClientRect();
       const line = display.bottom + Math.min(180, (innerHeight - display.bottom) * 0.35);
-      setAt(stops.findLastIndex((el) => el.getBoundingClientRect().top < line));
+      const now = stops.findLastIndex((el) => el.getBoundingClientRect().top < line);
+      stops.forEach((el, i) => el.toggleAttribute("data-here", i === now));
+      setAt(now);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);

@@ -1,68 +1,107 @@
-import { jobs, otherWork, projects } from "@/app/data/site";
+import { jobs, links, otherWork, projects } from "@/app/data/site";
+import { lines } from "@/app/data/lines";
 import { stationName } from "@/app/data/short";
+import Bullet from "./Bullet";
+import Go from "./Go";
+import InView from "./InView";
 
 // Everything on the site as one strip map, the kind above the subway doors: an
-// LED for each stop, names on the slant. Teaching jobs run into Northwestern,
-// then work and projects branch off. Oldest on the left.
+// LED for each stop, names on the slant. Outside work runs into Northwestern,
+// then work, projects, and contact branch off. Oldest on the left.
 const spread = (items, from, to) =>
   [...items].reverse().map((item, i, all) => ({
     item,
     x: from + ((to - from) * i) / (all.length - 1),
   }));
 
-const work = spread(jobs, 520, 1080);
-const build = spread(projects, 520, 1080);
 const [kumon, shattemuc, ta] = [...otherWork].reverse();
-const teach = [
-  { item: kumon, x: 60 },
-  { item: shattemuc, x: 190 },
-  { item: ta, x: 800 },
+const exits = [
+  { id: "github", title: "GitHub", href: links.github },
+  { id: "linkedin", title: "LinkedIn", href: links.linkedin },
+  { id: "email", title: "Email", href: `mailto:${links.email}` },
 ];
-const Y = { work: 130, teach: 272, build: 414 };
+const stops = {
+  work: spread(jobs, 520, 1080),
+  outside: [{ item: kumon, x: 60 }, { item: shattemuc, x: 190 }, { item: ta, x: 700 }],
+  contact: exits.map((item, i) => ({ item, x: 632 + i * 168 })),
+  projects: spread(projects, 520, 1080),
+};
+const Y = { work: 140, outside: 284, contact: 310, projects: 470 };
+const HUB = { x: 330, top: 242, bottom: 352 };
 
-function Stop({ item, x, y, delay }) {
-  return (
-    <a href={`#${item.id}`} className={item.upcoming ? "stop next" : "stop"}>
+const year = (item) => item.period?.match(/\d{4}/g)?.at(-1);
+
+function Stop({ item, x, y, line, delay }) {
+  const below = line === "contact";
+  const dated = year(item) && !(line === "outside" && x > HUB.x); // another line runs under that one
+  const inside = (
+    <>
       <circle cx={x} cy={y} r="22" fill="transparent" />
       <circle cx={x} cy={y} r="8" className="socket" />
       <circle cx={x} cy={y} r="5" className="led" style={{ animationDelay: `${delay}s` }} />
-      <text transform={`translate(${x + 2} ${y - 19}) rotate(-45)`}>{stationName(item)}</text>
-    </a>
+      {below
+        ? <text x={x} y={y + 32} textAnchor="middle">{item.title}</text>
+        : <text transform={`translate(${x + 2} ${y - 19}) rotate(-45)`}>{stationName(item)}</text>}
+      {dated && <text className="year" x={x} y={y + 30} textAnchor="middle">{item.upcoming ? `Opens ${year(item)}` : year(item)}</text>}
+    </>
   );
+  const className = item.upcoming ? "stop next" : "stop";
+  return item.href
+    ? <a href={item.href} className={className} target={item.id === "email" ? undefined : "_blank"} rel="noopener noreferrer">{inside}</a>
+    : <Go href={`/${line}#${item.id}`} className={className}>{inside}</Go>;
 }
 
-function Bullet({ x, y, line, letter }) {
+function Terminal({ x, line, letter }) {
   return (
     <g className={`end ${line}`} aria-hidden="true">
-      <circle cx={x} cy={y} r="19" />
-      <text x={x} y={y + 8} textAnchor="middle">{letter}</text>
+      <circle cx={x} cy={Y[line]} r="19" />
+      <text x={x} y={Y[line] + 8} textAnchor="middle">{letter}</text>
     </g>
   );
 }
 
 export default function SystemMap() {
-  const last = work.at(-1).x;
-  const before = work.at(-2).x;
+  const [before, last] = stops.work.slice(-2).map((s) => s.x);
+  const ends = { work: last + 54, outside: 746, contact: 1014, projects: 1134 };
+  const starts = { outside: 0.3, work: 0.8, contact: 0.9, projects: 0.8 };
   return (
-    <nav className="map" aria-label="Map of everything on this page">
-      <svg viewBox="42 34 1112 402">
+    <nav aria-label="Map of the site">
+      <InView className="map"><svg viewBox="42 40 1120 462">
         <g className="tracks" aria-hidden="true">
-          <path className="work" pathLength="1" d={`M330 246 H374 Q386 246 393 236 L456 140 Q463 130 475 130 H${before}`} />
-          <path className="work soon" d={`M${before + 9} 130 H${last}`} />
-          <path className="teach" pathLength="1" d="M60 272 H800" />
-          <path className="build" pathLength="1" d="M330 298 H374 Q386 298 393 308 L456 404 Q463 414 475 414 H1080" />
+          <path className="work" pathLength="1" d={`M330 258 H372 Q386 258 394 247 L458 152 Q466 140 480 140 H${before}`} />
+          <path className="work soon" d={`M${before + 9} 140 H${last}`} />
+          <path className="outside" pathLength="1" d="M60 284 H700" />
+          <path className="contact" pathLength="1" d="M330 310 H968" />
+          <path className="projects" pathLength="1" d="M330 336 H372 Q386 336 394 347 L458 458 Q466 470 480 470 H1080" />
         </g>
-        {teach.map((s, i) => <Stop key={s.item.id} {...s} y={Y.teach} delay={0.4 + i * 0.4} />)}
-        {work.map((s, i) => <Stop key={s.item.id} {...s} y={Y.work} delay={0.9 + i * 0.14} />)}
-        {build.map((s, i) => <Stop key={s.item.id} {...s} y={Y.build} delay={0.9 + i * 0.1} />)}
+        {lines.map(({ id }) => stops[id].map((s, i) => (
+          <Stop key={s.item.id} {...s} y={Y[id]} line={id} delay={starts[id] + i * 0.12} />
+        )))}
         <g className="hub">
-          <rect x="317" y="230" width="26" height="84" rx="13" />
-          <text x="306" y="338" textAnchor="end">Northwestern</text>
+          <rect x="317" y={HUB.top} width="26" height={HUB.bottom - HUB.top} rx="13" />
+          <text x="304" y="350" textAnchor="end">Northwestern</text>
         </g>
-        <Bullet x={last + 46} y={Y.work} line="work" letter="W" />
-        <Bullet x={846} y={Y.teach} line="other" letter="T" />
-        <Bullet x={1126} y={Y.build} line="projects" letter="P" />
-      </svg>
+        {lines.map((l) => <Terminal key={l.id} x={ends[l.id]} line={l.id} letter={l.letter} />)}
+      </svg></InView>
     </nav>
+  );
+}
+
+// Phones get this in place of the full map: one row per line, a dot per stop.
+export function PocketMap() {
+  return (
+    <ul className="pocket">
+      {lines.map((l) => (
+        <li key={l.id}>
+          <Go href={l.href} className={l.id}>
+            <Bullet id={l.id} />
+            <b>{l.label}</b>
+            <span className="mini" aria-hidden="true">
+              {stops[l.id].map((s) => <i key={s.item.id} className={s.item.upcoming ? "soon" : undefined} />)}
+            </span>
+          </Go>
+        </li>
+      ))}
+    </ul>
   );
 }
