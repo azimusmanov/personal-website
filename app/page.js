@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Find from "@/app/components/Find";
 import Sign from "@/app/components/Sign";
 import SystemMap from "@/app/components/SystemMap";
 import { jobs, links, otherWork, profile, projects } from "@/app/data/site";
@@ -107,20 +108,27 @@ export default function Home() {
           {otherWork.map((job) => <JobStop key={job.id} job={job} />)}
         </Line>
 
-        <Line id="projects" letter="P" title="Projects" sub="Things I've built.">
-          {projects.map((p) => (
-            <li key={p.id} id={p.id} className="station">
-              <div className="name">
-                <h3>{p.link ? <a href={p.link} {...external}>{p.title}</a> : p.title}</h3>
-                <p className="role">{p.subtitle}</p>
-              </div>
-              <div className="detail">
-                <p>{p.description}</p>
-                <Tags tags={p.tags} label="Built with" />
-              </div>
-            </li>
-          ))}
-        </Line>
+        <section id="projects" className="line projects" aria-labelledby="projects-h">
+          <Find>
+            <h2 id="projects-h">Projects</h2>
+            <p>Things I&apos;ve built.</p>
+            <span className="bullet projects" aria-hidden="true">P</span>
+          </Find>
+          <ol className="stops">
+            {projects.map((p) => (
+              <li key={p.id} id={p.id}>
+                <div className="name">
+                  <h3>{p.link ? <a href={p.link} {...external}>{p.title}</a> : p.title}</h3>
+                  <p className="role">{p.subtitle}</p>
+                </div>
+                <div className="detail">
+                  <p>{p.description}</p>
+                  <Tags tags={p.tags} label="Built with" />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <section id="contact" className="contact" aria-labelledby="contact-h">
           <div className="wrap">
