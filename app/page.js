@@ -1,101 +1,127 @@
-import Link from "next/link";
-import BackgroundEffect from "@/app/components/BackgroundEffect";
-import { links, profile } from "@/app/data/site";
+import Image from "next/image";
+import Nav from "@/app/components/Nav";
+import Water from "@/app/components/Water";
+import { jobs, links, otherWork, profile, projects } from "@/app/data/site";
+
+const external = { target: "_blank", rel: "noopener noreferrer" };
+
+function Roles({ items }) {
+  return (
+    <ol className="roles">
+      {items.map((job) => (
+        <li key={job.id} className="role">
+          <div className="logo">
+            {job.logo ? (
+              <Image src={job.logo} alt="" width={40} height={40} />
+            ) : (
+              <span aria-hidden="true">{job.short || job.company}</span>
+            )}
+          </div>
+          <div>
+            <h3>{job.company}</h3>
+            <p className="title">{job.role}</p>
+            <p className="when">
+              {job.period}
+              <br />
+              {job.location}
+            </p>
+          </div>
+          <div className="detail">
+            <p>{job.description}</p>
+            {job.tags.length > 0 && (
+              <ul className="tags" aria-label="Skills">
+                {job.tags.map((tag) => <li key={tag}>{tag}</li>)}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export default function Home() {
   return (
     <>
-    <BackgroundEffect />
-    <div className="max-w-5xl mx-auto px-8 py-24 grid grid-cols-1 md:grid-cols-[1fr_280px] gap-24">
-      {/* Left — hero */}
-      <div className="flex flex-col gap-16">
-        <div>
-          <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-4">
-            {profile.greeting}
-          </p>
-          <h1 className="text-6xl md:text-7xl font-bold leading-none tracking-tight text-white mb-6">
-            {profile.name}.
-          </h1>
-          <p className="text-lg text-[#a3a3a3] leading-relaxed max-w-lg">
-            {profile.tagline}
-          </p>
-        </div>
+      <a href="#main" className="skip">Skip to content</a>
+      <Water />
+      <Nav />
+      <main id="main">
+        <section id="top" data-scene="top" className="hero">
+          <p className="hello">{profile.greeting}</p>
+          <h1>{profile.name}.</h1>
+          <p className="lede">{profile.tagline}</p>
+        </section>
 
-        <div className="flex flex-col gap-10">
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">About</p>
-            <p className="text-[#a3a3a3] leading-relaxed">
-              {profile.about}
-            </p>
-          </section>
-
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Outside of CE</p>
-            <p className="text-[#a3a3a3] leading-relaxed">
-              {profile.outside}
-            </p>
-          </section>
-
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Currently</p>
-            <p className="text-[#ededed]">{profile.currently}</p>
-          </section>
-
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Next</p>
-            <p className="text-[#ededed]">{profile.next}</p>
-          </section>
-
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Previously</p>
-            <div className="flex flex-col gap-1 text-[#a3a3a3]">
-              {profile.previously.map((item) => (
-                <p key={item}>{item}</p>
-              ))}
-            </div>
-          </section>
-        </div>
-
-        <div className="flex gap-4">
-          <Link href="/work" className="font-mono text-xs tracking-widest uppercase px-5 py-3 border border-[#1e1830] text-[#a3a3a3] hover:border-[#7c5cbf] hover:text-[#ededed] transition-all">
-            Work
-          </Link>
-          <Link href="/projects" className="font-mono text-xs tracking-widest uppercase px-5 py-3 border border-[#1e1830] text-[#a3a3a3] hover:border-[#7c5cbf] hover:text-[#ededed] transition-all">
-            Projects
-          </Link>
-        </div>
-      </div>
-
-      {/* Right — links */}
-      <div className="flex flex-col gap-10 pt-2">
-        <div>
-          <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-4">Links</p>
-          <div className="flex flex-col gap-3 font-mono text-sm text-[#a3a3a3]">
-            <a href={`mailto:${links.email}`} className="hover:text-white transition-colors flex items-center gap-2">
-              Email <span className="text-[#7c5cbf]">·</span>
-            </a>
-            <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
-              GitHub <span className="text-[#7c5cbf]">·</span>
-            </a>
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
-              LinkedIn <span className="text-[#7c5cbf]">·</span>
-            </a>
+        <section id="about" data-scene="about" data-nav="about" aria-labelledby="about-h">
+          <h2 id="about-h">About</h2>
+          <div className="about">
+            <p className="big">{profile.about}</p>
+            <dl className="facts">
+              <div>
+                <dt>Currently</dt>
+                <dd>{profile.currently}</dd>
+              </div>
+              <div>
+                <dt>Next</dt>
+                <dd>{profile.next}</dd>
+              </div>
+              <div>
+                <dt>Previously</dt>
+                {profile.previously.map((item) => <dd key={item}>{item}</dd>)}
+              </div>
+              <div>
+                <dt>Outside of CE</dt>
+                <dd>{profile.outside}</dd>
+              </div>
+            </dl>
           </div>
-        </div>
+        </section>
 
-        <div>
-          <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-4">Docs</p>
-          <a
-            href="/Azim_Latex_Resume_V1.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase px-4 py-3 border border-[#1e1830] text-[#a3a3a3] hover:border-[#7c5cbf] hover:text-[#ededed] transition-all" style={{ backgroundColor: '#000000' }}
-          >
-            Download CV <span className="text-[#7c5cbf]">.pdf</span>
+        <section id="work" data-scene="work" data-nav="work" aria-labelledby="work-h">
+          <h2 id="work-h">Work</h2>
+          <p className="sub">Experience, most recent first.</p>
+          <Roles items={jobs} />
+        </section>
+
+        <section id="other" data-scene="other" data-nav="work" aria-labelledby="other-h">
+          <h2 id="other-h">Outside of tech</h2>
+          <p className="sub">Teaching, mostly.</p>
+          <Roles items={otherWork} />
+        </section>
+
+        <section id="projects" data-scene="projects" data-nav="projects" aria-labelledby="projects-h">
+          <h2 id="projects-h">Projects</h2>
+          <p className="sub">Things I&apos;ve built.</p>
+          <ul className="projects">
+            {projects.map((p) => (
+              <li key={p.id} className={p.link ? "project linked" : "project"}>
+                <h3>
+                  {p.link ? <a href={p.link} {...external}>{p.title}</a> : p.title}
+                </h3>
+                <p className="title">{p.subtitle}</p>
+                <p>{p.description}</p>
+                <ul className="tags" aria-label="Built with">
+                  {p.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="contact" data-scene="contact" data-nav="contact" className="contact" aria-labelledby="contact-h">
+          <h2 id="contact-h">Contact</h2>
+          <a className="mail" href={`mailto:${links.email}`}>
+            azimusmanov2027<wbr />@u.northwestern.edu
           </a>
-        </div>
-      </div>
-    </div>
+          <ul className="links">
+            <li><a href={links.github} {...external}>GitHub</a></li>
+            <li><a href={links.linkedin} {...external}>LinkedIn</a></li>
+            <li><a href={links.cv} {...external}>Download CV</a></li>
+          </ul>
+          <footer>© 2026 AU</footer>
+        </section>
+      </main>
     </>
   );
 }
