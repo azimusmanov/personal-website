@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BackgroundEffect from "@/app/components/BackgroundEffect";
+import { links, profile } from "@/app/data/site";
 
 export default function Home() {
   return (
@@ -10,13 +11,13 @@ export default function Home() {
       <div className="flex flex-col gap-16">
         <div>
           <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-4">
-            Nice to meet you. I&apos;m
+            {profile.greeting}
           </p>
           <h1 className="text-6xl md:text-7xl font-bold leading-none tracking-tight text-white mb-6">
-            Azim Usmanov.
+            {profile.name}.
           </h1>
           <p className="text-lg text-[#a3a3a3] leading-relaxed max-w-lg">
-            Computer Engineering @ Northwestern University. Minor in Machine Learning.
+            {profile.tagline}
           </p>
         </div>
 
@@ -24,34 +25,33 @@ export default function Home() {
           <section>
             <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">About</p>
             <p className="text-[#a3a3a3] leading-relaxed">
-              I&apos;m a computer engineering student at Northwestern University, pursuing a minor in
-              Machine Learning through the McCormick MLDS program. I&apos;m interested in software
-              development, embedded systems, and IoT devices. My coursework focuses on the
-              intersection of software and hardware — an area I want to continue growing in
-              academically and professionally.
+              {profile.about}
             </p>
           </section>
 
           <section>
             <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Outside of CE</p>
             <p className="text-[#a3a3a3] leading-relaxed">
-              I enjoy playing and watching basketball, producing music, playing guitar, and sailing.
+              {profile.outside}
             </p>
           </section>
 
           <section>
             <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Currently</p>
-            <p className="text-[#ededed]">Junior at Northwestern University, studying Computer Engineering with a minor in Machine Learning.</p>
+            <p className="text-[#ededed]">{profile.currently}</p>
+          </section>
+
+          <section>
+            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Next</p>
+            <p className="text-[#ededed]">{profile.next}</p>
           </section>
 
           <section>
             <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Previously</p>
             <div className="flex flex-col gap-1 text-[#a3a3a3]">
-              <p>BriteCo (software engineering)</p>
-              <p>ComEd (software engineering)</p>
-              <p>Sensify (software engineering)</p>
-              <p>Outlier (LLM QA)</p>
-              <p>Kumon (teaching)</p>
+              {profile.previously.map((item) => (
+                <p key={item}>{item}</p>
+              ))}
             </div>
           </section>
         </div>
@@ -71,13 +71,13 @@ export default function Home() {
         <div>
           <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-4">Links</p>
           <div className="flex flex-col gap-3 font-mono text-sm text-[#a3a3a3]">
-            <a href="mailto:azimusmanov2027@u.northwestern.edu" className="hover:text-white transition-colors flex items-center gap-2">
+            <a href={`mailto:${links.email}`} className="hover:text-white transition-colors flex items-center gap-2">
               Email <span className="text-[#7c5cbf]">·</span>
             </a>
-            <a href="https://github.com/azimusmanov" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
+            <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
               GitHub <span className="text-[#7c5cbf]">·</span>
             </a>
-            <a href="https://www.linkedin.com/in/azimusmanov77/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
+            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
               LinkedIn <span className="text-[#7c5cbf]">·</span>
             </a>
           </div>
