@@ -1,101 +1,142 @@
-import Link from "next/link";
-import BackgroundEffect from "@/app/components/BackgroundEffect";
-import { links, profile } from "@/app/data/site";
+import Image from "next/image";
+import Sign from "@/app/components/Sign";
+import SystemMap from "@/app/components/SystemMap";
+import { jobs, links, otherWork, profile, projects } from "@/app/data/site";
+
+const external = { target: "_blank", rel: "noopener noreferrer" };
+
+function Line({ id, letter, title, sub, children }) {
+  return (
+    <section id={id} className={`line ${id}`} aria-labelledby={`${id}-h`}>
+      <header>
+        <span className={`bullet ${id}`} aria-hidden="true">{letter}</span>
+        <div>
+          <h2 id={`${id}-h`}>{title}</h2>
+          <p>{sub}</p>
+        </div>
+      </header>
+      <div className="route">
+        <div className="track" aria-hidden="true"><span className="train" /></div>
+        <ol>{children}</ol>
+      </div>
+    </section>
+  );
+}
+
+// Phones get this in place of the full map: one row per line, a dot per stop.
+function LegendLine({ id, letter, label, stops }) {
+  return (
+    <li>
+      <a href={`#${id}`} className={id}>
+        <span className={`bullet ${id}`} aria-hidden="true">{letter}</span>
+        {label}
+        <span className="mini" aria-hidden="true">
+          {[...stops].reverse().map((s) => <i key={s.id} className={s.upcoming ? "soon" : undefined} />)}
+        </span>
+      </a>
+    </li>
+  );
+}
+
+function Tags({ tags, label }) {
+  if (!tags.length) return null;
+  return (
+    <ul className="tags" aria-label={label}>
+      {tags.map((tag) => <li key={tag}>{tag}</li>)}
+    </ul>
+  );
+}
+
+function JobStop({ job }) {
+  return (
+    <li id={job.id} className={job.upcoming ? "station job soon" : "station job"}>
+      <div className="name">
+        <h3>{job.company}</h3>
+        <p className="role">{job.role}</p>
+        <p className="meta">{job.period}</p>
+        <p className="meta">{job.location}</p>
+      </div>
+      <div className="detail">
+        <p>{job.description}</p>
+        <Tags tags={job.tags} label="Skills" />
+      </div>
+      {job.logo && <Image className="logo" src={job.logo} alt="" width={72} height={44} />}
+    </li>
+  );
+}
 
 export default function Home() {
   return (
     <>
-    <BackgroundEffect />
-    <div className="max-w-5xl mx-auto px-8 py-24 grid grid-cols-1 md:grid-cols-[1fr_280px] gap-24">
-      {/* Left — hero */}
-      <div className="flex flex-col gap-16">
-        <div>
-          <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-4">
-            {profile.greeting}
-          </p>
-          <h1 className="text-6xl md:text-7xl font-bold leading-none tracking-tight text-white mb-6">
-            {profile.name}.
-          </h1>
-          <p className="text-lg text-[#a3a3a3] leading-relaxed max-w-lg">
-            {profile.tagline}
-          </p>
-        </div>
+      <a href="#main" className="skip">Skip to content</a>
+      <Sign />
+      <main id="main">
+        <section id="top" className="hero wrap">
+          <p className="hello">{profile.greeting}</p>
+          <h1>{profile.name}.</h1>
+          <p className="lede">{profile.tagline}</p>
+          <SystemMap />
+          <ul className="legend">
+            <LegendLine id="work" letter="W" label="Work" stops={jobs} />
+            <LegendLine id="other" letter="T" label="Outside of tech" stops={otherWork} />
+            <LegendLine id="projects" letter="P" label="Projects" stops={projects} />
+          </ul>
+        </section>
 
-        <div className="flex flex-col gap-10">
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">About</p>
-            <p className="text-[#a3a3a3] leading-relaxed">
-              {profile.about}
-            </p>
-          </section>
-
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Outside of CE</p>
-            <p className="text-[#a3a3a3] leading-relaxed">
-              {profile.outside}
-            </p>
-          </section>
-
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Currently</p>
-            <p className="text-[#ededed]">{profile.currently}</p>
-          </section>
-
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Next</p>
-            <p className="text-[#ededed]">{profile.next}</p>
-          </section>
-
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Previously</p>
-            <div className="flex flex-col gap-1 text-[#a3a3a3]">
-              {profile.previously.map((item) => (
-                <p key={item}>{item}</p>
-              ))}
-            </div>
-          </section>
-        </div>
-
-        <div className="flex gap-4">
-          <Link href="/work" className="font-mono text-xs tracking-widest uppercase px-5 py-3 border border-[#1e1830] text-[#a3a3a3] hover:border-[#7c5cbf] hover:text-[#ededed] transition-all">
-            Work
-          </Link>
-          <Link href="/projects" className="font-mono text-xs tracking-widest uppercase px-5 py-3 border border-[#1e1830] text-[#a3a3a3] hover:border-[#7c5cbf] hover:text-[#ededed] transition-all">
-            Projects
-          </Link>
-        </div>
-      </div>
-
-      {/* Right — links */}
-      <div className="flex flex-col gap-10 pt-2">
-        <div>
-          <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-4">Links</p>
-          <div className="flex flex-col gap-3 font-mono text-sm text-[#a3a3a3]">
-            <a href={`mailto:${links.email}`} className="hover:text-white transition-colors flex items-center gap-2">
-              Email <span className="text-[#7c5cbf]">·</span>
-            </a>
-            <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
-              GitHub <span className="text-[#7c5cbf]">·</span>
-            </a>
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
-              LinkedIn <span className="text-[#7c5cbf]">·</span>
-            </a>
+        <section id="about" className="about wrap" aria-labelledby="about-h">
+          <div>
+            <h2 id="about-h">About</h2>
+            <p>{profile.about}</p>
           </div>
-        </div>
+          <dl>
+            <div><dt>Currently</dt><dd>{profile.currently}</dd></div>
+            <div><dt>Next</dt><dd>{profile.next}</dd></div>
+            <div>
+              <dt>Previously</dt>
+              {profile.previously.map((item) => <dd key={item}>{item}</dd>)}
+            </div>
+            <div><dt>Outside of CE</dt><dd>{profile.outside}</dd></div>
+          </dl>
+        </section>
 
-        <div>
-          <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-4">Docs</p>
-          <a
-            href="/Azim_Latex_Resume_V1.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase px-4 py-3 border border-[#1e1830] text-[#a3a3a3] hover:border-[#7c5cbf] hover:text-[#ededed] transition-all" style={{ backgroundColor: '#000000' }}
-          >
-            Download CV <span className="text-[#7c5cbf]">.pdf</span>
-          </a>
-        </div>
-      </div>
-    </div>
+        <Line id="work" letter="W" title="Work" sub="Experience, most recent first.">
+          {jobs.map((job) => <JobStop key={job.id} job={job} />)}
+        </Line>
+
+        <Line id="other" letter="T" title="Outside of tech" sub="Teaching, mostly.">
+          {otherWork.map((job) => <JobStop key={job.id} job={job} />)}
+        </Line>
+
+        <Line id="projects" letter="P" title="Projects" sub="Things I've built.">
+          {projects.map((p) => (
+            <li key={p.id} id={p.id} className="station">
+              <div className="name">
+                <h3>{p.link ? <a href={p.link} {...external}>{p.title}</a> : p.title}</h3>
+                <p className="role">{p.subtitle}</p>
+              </div>
+              <div className="detail">
+                <p>{p.description}</p>
+                <Tags tags={p.tags} label="Built with" />
+              </div>
+            </li>
+          ))}
+        </Line>
+
+        <section id="contact" className="contact" aria-labelledby="contact-h">
+          <div className="wrap">
+            <h2 id="contact-h">Contact</h2>
+            <a className="mail" href={`mailto:${links.email}`}>
+              azimusmanov2027<wbr />@u.northwestern.edu
+            </a>
+            <ul>
+              <li><a href={links.github} {...external}>GitHub</a></li>
+              <li><a href={links.linkedin} {...external}>LinkedIn</a></li>
+              <li><a href={links.cv} {...external}>Download CV</a></li>
+            </ul>
+            <footer>© 2026 AU</footer>
+          </div>
+        </section>
+      </main>
     </>
   );
 }

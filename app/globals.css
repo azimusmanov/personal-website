@@ -1,19 +1,246 @@
 @import "tailwindcss";
 
+/* Overpass sets its middle dot tight against the next word, so borrow one. */
+@font-face {
+  font-family: "Middle Dot";
+  src: local("Helvetica Neue"), local("Arial"), local("Roboto");
+  unicode-range: U+00B7;
+}
+
 :root {
-  --background: #000000;
-  --foreground: #ededed;
+  --ink: #17171b;
+  --soft: #55555f;
+  --hair: #dcdce2;
+  --work: #5b2a9d;     /* Purple Line, up to Evanston */
+  --other: #0b4da2;    /* Harlem Line, down from Westchester */
+  --projects: #0a7a4b;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  background: #fff;
 }
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-mono), monospace;
+  color: var(--ink);
+  font-family: "Middle Dot", var(--font-overpass), "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 76rem; margin-inline: auto; padding-inline: var(--gutter); }
+:focus-visible { outline: 3px solid var(--other); outline-offset: 4px; border-radius: 3px; }
+
+.skip {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 30;
+  padding: 0.6rem 1rem;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+.bullet {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.75em;
+  height: 1.75em;
+  padding-top: 0.12em;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+}
+.bullet.work { background: var(--work); }
+.bullet.other { background: var(--other); }
+.bullet.projects { background: var(--projects); }
+
+/* The sign */
+.sign {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ink);
+  color: #fff;
+}
+.sign::after {
+  content: "";
+  display: block;
+  height: 4px;
+  background: #fff;
+  opacity: 0.9;
+  transition: background 0.5s;
+}
+.sign::after { box-shadow: 0 1px 0 var(--ink); }
+.sign[data-line="work"]::after { background: #9a6be0; }
+.sign[data-line="other"]::after { background: #4d92ea; }
+.sign[data-line="projects"]::after { background: #2fb37c; }
+.sign .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; }
+.mark { padding-top: 0.15em; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.sign nav { display: flex; align-items: center; gap: clamp(0.6rem, 2vw, 1.75rem); }
+.sign nav a { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding-top: 0.1em; font-weight: 600; font-size: 1rem; }
+.sign nav .bullet { font-size: 0.95rem; transition: box-shadow 0.25s; }
+.sign nav a:not(:has(.label)):is(:hover, [aria-current]), .sign nav a:is(:hover, [aria-current]) .label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+.sign nav a[aria-current] .bullet, .sign nav a:hover .bullet { box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px #fff; }
+.sign .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sign :focus-visible, .contact :focus-visible { outline-color: #fff; }
+
+/* Hero */
+.hero { padding-block: clamp(3rem, 9vh, 6rem) 3rem; }
+.hello { color: var(--soft); font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 500; }
+h1 {
+  margin: 0.1em 0 0.2em -0.04em;
+  font-size: clamp(3.25rem, 10vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+.lede { max-width: 38rem; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.45; }
+
+.map { display: none; margin-top: 2.5rem; }
+.map svg { width: 100%; height: auto; overflow: visible; }
+.tracks path { fill: none; stroke-width: 11; stroke-linejoin: round; }
+.tracks path:not(.soon) { stroke-dasharray: 1; animation: draw 1.7s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+.tracks .work { stroke: var(--work); }
+.tracks .teach { stroke: var(--other); }
+.tracks .build { stroke: var(--projects); }
+.tracks .soon { stroke-dasharray: 7 7; animation: appear 0.5s 1.6s backwards; }
+.tracks .work, .tracks .build { animation-delay: 0.35s; }
+.map text { fill: var(--ink); font-size: 17px; font-weight: 600; }
+.map .hub rect { fill: #fff; stroke: var(--ink); stroke-width: 4; }
+.map .hub text { font-weight: 800; font-size: 19px; }
+.map .dot { fill: #fff; stroke: var(--ink); stroke-width: 4; transition: fill 0.2s; }
+.stop { animation: appear 0.4s backwards; }
+.stop:hover text { text-decoration: underline; text-underline-offset: 4px; }
+.stop.work:hover .dot { fill: var(--work); }
+.stop.teach:hover .dot { fill: var(--other); }
+.stop.build:hover .dot { fill: var(--projects); }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes appear { from { opacity: 0; } }
+
+.legend { display: grid; margin-top: 2.5rem; border-top: 1px solid var(--hair); }
+.legend > li > a { display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid var(--hair); font-size: 1.3rem; font-weight: 700; }
+
+.legend .work { --line: var(--work); }
+.legend .other { --line: var(--other); }
+.legend .projects { --line: var(--projects); }
+.legend .bullet { font-size: 1.15rem; }
+.mini { display: flex; flex: 1; justify-content: space-between; align-items: center; min-width: 5rem; margin-left: 0.4rem; background: linear-gradient(var(--line), var(--line)) center / 100% 5px no-repeat; }
+.mini i { width: 9px; height: 9px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; }
+.mini .soon { box-shadow: -4px 0 0 -2px #fff, -9px 0 0 -2px #fff; }
+
+/* About */
+.about { display: grid; gap: 3rem; padding-block: clamp(3rem, 8vw, 6rem); }
+h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; }
+.about p { max-width: 38rem; margin-top: 1.25rem; font-size: 1.2rem; }
+.about dl { border-top: 3px solid var(--ink); }
+.about dl > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 1rem; padding: 0.95rem 0; border-bottom: 1px solid var(--hair); }
+.about dt { grid-row: 1 / span 9; font-weight: 700; }
+.about dd { grid-column: 2; color: var(--soft); }
+
+/* A line: a colored track with a stop for each entry */
+.line { max-width: 76rem; margin-inline: auto; padding: clamp(3rem, 8vw, 6rem) var(--gutter) 1rem; }
+.line.work { --line: var(--work); }
+.line.other { --line: var(--other); }
+.line.projects { --line: var(--projects); }
+.line > header { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 2.75rem; }
+.line > header .bullet { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+.line > header p { color: var(--soft); font-size: 1.1rem; }
+
+.route { position: relative; --rail: clamp(1.5rem, 3.2vw, 2.1rem); }
+.track { position: absolute; inset: 0.9rem auto 0 0; width: var(--rail); display: flex; justify-content: center; }
+.track::before { content: ""; position: absolute; inset: 0 calc(50% - 5px); background: var(--line); border-radius: 0 0 5px 5px; }
+.train {
+  position: sticky;
+  top: 45vh;
+  z-index: 1;
+  width: 20px;
+  height: 52px;
+  border: 3px solid #fff;
+  border-radius: 9px;
+  background:
+    linear-gradient(#fff, #fff) 50% 8px / 8px 5px no-repeat,
+    linear-gradient(#fff, #fff) 50% calc(100% - 8px) / 8px 5px no-repeat,
+    var(--ink);
+}
+.station {
+  position: relative;
+  display: grid;
+  gap: 1rem 3rem;
+  padding: 0 0 3.75rem calc(var(--rail) + clamp(1rem, 2.5vw, 2rem));
+}
+.station:last-child { padding-bottom: 2.5rem; }
+.station::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: calc(var(--rail) / 2 - 11px);
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+.station:target::before { background: var(--line); box-shadow: 0 0 0 5px color-mix(in srgb, var(--line) 25%, #fff); }
+/* Not open yet, so the track to it is still dashed. */
+.station.soon::after {
+  content: "";
+  position: absolute;
+  top: 1.7rem;
+  bottom: -0.4rem;
+  left: calc(var(--rail) / 2 - 5px);
+  width: 10px;
+  background: repeating-linear-gradient(transparent 0 7px, #fff 7px 14px);
+}
+h3 { font-size: 1.55rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+h3 a { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+h3 a:hover { color: var(--line); }
+.role { font-weight: 600; }
+.meta { color: var(--soft); font-variant-numeric: tabular-nums; }
+.role + .meta { margin-top: 0.4rem; }
+.detail { max-width: 40rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; margin-top: 0.7rem; color: var(--line); font-weight: 600; }
+.logo { position: absolute; top: 0; right: 0; width: 3.25rem; height: 2.25rem; object-fit: contain; object-position: right top; }
+
+/* Contact */
+.contact { margin-top: clamp(3rem, 8vw, 6rem); background: var(--ink); color: #fff; }
+.contact::before { content: ""; display: block; height: 4px; background: #fff; border-top: 6px solid var(--ink); box-sizing: content-box; }
+.contact .wrap { display: flex; flex-direction: column; align-items: flex-start; min-height: 66svh; padding-block: clamp(3rem, 8vw, 6rem) 2rem; }
+.mail { display: inline-block; margin-top: 1.75rem; font-size: clamp(1.45rem, 4vw, 2.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; }
+.contact ul { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1.75rem; font-size: 1.15rem; font-weight: 600; }
+.contact li a { display: inline-block; padding: 0.4rem 0; }
+.contact a { text-decoration: underline; text-decoration-color: #8a8a96; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+.contact a:hover { text-decoration-color: #fff; }
+footer { margin-top: auto; padding-top: 4rem; color: #b9b9c4; }
+
+.moved { display: grid; place-items: center; min-height: 100svh; }
+.moved a { color: var(--other); text-decoration: underline; }
+
+@media (max-width: 30rem) {
+  .sign .wrap { gap: 0.5rem; }
+  .mark { font-size: clamp(0.85rem, 4.2vw, 1.05rem); }
+  .sign nav { gap: clamp(0.3rem, 2.2vw, 0.6rem); }
+  .sign nav a { font-size: clamp(0.8rem, 3.8vw, 0.95rem); }
+}
+@media (min-width: 48rem) {
+  .map { display: block; }
+  .legend { display: none; }
+  .station { grid-template-columns: minmax(13rem, 4fr) 7fr; }
+  .station.job { grid-template-columns: minmax(13rem, 4fr) 6fr 4.5rem; }
+  .logo { width: 4.5rem; height: 2.75rem; }
+}
+@media (min-width: 64rem) {
+  .about { grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .sign .label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
