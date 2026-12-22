@@ -145,7 +145,7 @@ export const projects = [
     description:
       "3 lives, 1 fight. A pixel platform fighter where three possible versions of my life fight it out, with online play over WebSockets and phones as controllers.",
     tags: ["TypeScript", "Phaser 3", "WebSockets"],
-    link: "https://github.com/azimusmanov/DSGN300game",
+    link: "https://game.azimusmanov.com",
   },
   {
     id: "nidion",
