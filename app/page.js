@@ -1,101 +1,67 @@
 import Link from "next/link";
-import BackgroundEffect from "@/app/components/BackgroundEffect";
+import Page from "@/app/components/Page";
+import Statement from "@/app/components/Statement";
+import Wave from "@/app/components/Wave";
+import { pages } from "@/app/data/pages";
 import { links, profile } from "@/app/data/site";
+
+const [school, minor] = profile.tagline.split(/(?<=\.) /);
+const [company, position] = profile.next.split(/ (?=\()/);
 
 export default function Home() {
   return (
-    <>
-    <BackgroundEffect />
-    <div className="max-w-5xl mx-auto px-8 py-24 grid grid-cols-1 md:grid-cols-[1fr_280px] gap-24">
-      {/* Left — hero */}
-      <div className="flex flex-col gap-16">
-        <div>
-          <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-4">
-            {profile.greeting}
-          </p>
-          <h1 className="text-6xl md:text-7xl font-bold leading-none tracking-tight text-white mb-6">
-            {profile.name}.
-          </h1>
-          <p className="text-lg text-[#a3a3a3] leading-relaxed max-w-lg">
-            {profile.tagline}
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-10">
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">About</p>
-            <p className="text-[#a3a3a3] leading-relaxed">
-              {profile.about}
+    <Page id="home">
+      <section className="hero" aria-label="Introduction">
+        <div className="stage">
+          <div className="wrap">
+            <p className="hello">{profile.greeting}</p>
+            <h1>{profile.name}.</h1>
+            <p className="tagline">{school} <span>{minor}</span></p>
+            <p className="calls">
+              <Link href="/work" className="button">See my work</Link>
+              <a href={links.cv} className="link" target="_blank" rel="noopener noreferrer">Download CV</a>
             </p>
-          </section>
-
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Outside of CE</p>
-            <p className="text-[#a3a3a3] leading-relaxed">
-              {profile.outside}
-            </p>
-          </section>
-
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Currently</p>
-            <p className="text-[#ededed]">{profile.currently}</p>
-          </section>
-
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Next</p>
-            <p className="text-[#ededed]">{profile.next}</p>
-          </section>
-
-          <section>
-            <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-3">Previously</p>
-            <div className="flex flex-col gap-1 text-[#a3a3a3]">
-              {profile.previously.map((item) => (
-                <p key={item}>{item}</p>
-              ))}
-            </div>
-          </section>
-        </div>
-
-        <div className="flex gap-4">
-          <Link href="/work" className="font-mono text-xs tracking-widest uppercase px-5 py-3 border border-[#1e1830] text-[#a3a3a3] hover:border-[#7c5cbf] hover:text-[#ededed] transition-all">
-            Work
-          </Link>
-          <Link href="/projects" className="font-mono text-xs tracking-widest uppercase px-5 py-3 border border-[#1e1830] text-[#a3a3a3] hover:border-[#7c5cbf] hover:text-[#ededed] transition-all">
-            Projects
-          </Link>
-        </div>
-      </div>
-
-      {/* Right — links */}
-      <div className="flex flex-col gap-10 pt-2">
-        <div>
-          <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-4">Links</p>
-          <div className="flex flex-col gap-3 font-mono text-sm text-[#a3a3a3]">
-            <a href={`mailto:${links.email}`} className="hover:text-white transition-colors flex items-center gap-2">
-              Email <span className="text-[#7c5cbf]">·</span>
-            </a>
-            <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
-              GitHub <span className="text-[#7c5cbf]">·</span>
-            </a>
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
-              LinkedIn <span className="text-[#7c5cbf]">·</span>
-            </a>
           </div>
+          <Wave />
         </div>
+      </section>
 
-        <div>
-          <p className="font-mono text-xs tracking-widest text-[#7c5cbf] uppercase mb-4">Docs</p>
-          <a
-            href="/Azim_Latex_Resume_V1.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase px-4 py-3 border border-[#1e1830] text-[#a3a3a3] hover:border-[#7c5cbf] hover:text-[#ededed] transition-all" style={{ backgroundColor: '#000000' }}
-          >
-            Download CV <span className="text-[#7c5cbf]">.pdf</span>
-          </a>
+      <section className="wrap about" aria-labelledby="about-h">
+        <h2 id="about-h">About</h2>
+        <Statement>{profile.about}</Statement>
+        <Statement>{profile.outside}</Statement>
+      </section>
+
+      <section className="wrap tiles facts" aria-label="At a glance">
+        <div className="tile next" data-reveal>
+          <h3>Next</h3>
+          <p className="big">{company}</p>
+          <p>{position.replace(/[()]/g, "").replace(/^./, (c) => c.toUpperCase())}</p>
         </div>
-      </div>
-    </div>
-    </>
+        <div className="tile" data-reveal>
+          <h3>Currently</h3>
+          <p className="mid">{profile.currently}</p>
+        </div>
+        <div className="tile" data-reveal>
+          <h3>Previously</h3>
+          <ul>
+            {profile.previously.map((item) => {
+              const [name, what] = item.split(/ (?=\()/);
+              return <li key={item}><b>{name}</b> <span>{what.replace(/[()]/g, "")}</span></li>;
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <nav className="wrap tiles doors" aria-label="Pages">
+        {pages.map((p) => (
+          <Link key={p.id} href={p.href} className={`tile ${p.id}`} data-reveal>
+            <b>{p.label}.</b>
+            <span>{p.line}</span>
+            <i aria-hidden="true">›</i>
+          </Link>
+        ))}
+      </nav>
+    </Page>
   );
 }
