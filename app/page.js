@@ -26,7 +26,7 @@ export default function Home() {
 
       <div className="wrap mapped"><StripMap /></div>
 
-      <div className="lake"><PixelScene name="lakefill" /></div>
+      <div className="wrap"><div className="lake"><PixelScene name="lakefill" /></div></div>
 
       <section className="wrap about" aria-labelledby="about-h">
         <div>
@@ -34,7 +34,7 @@ export default function Home() {
           <p>{profile.about}</p>
           <p>{profile.outside}</p>
         </div>
-        <dl>
+        <dl className="paper">
           <div><dt>Currently</dt><dd>{profile.currently}</dd></div>
           <div><dt>Next</dt><dd>{profile.next}</dd></div>
           <div>

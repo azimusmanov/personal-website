@@ -13,7 +13,7 @@ export const metadata = {
   icons: { icon: "/favicon.svg" },
 };
 
-export const viewport = { themeColor: "#0c0c0d" };
+export const viewport = { themeColor: "#0a0a0a" };
 
 export default function RootLayout({ children }) {
   return (

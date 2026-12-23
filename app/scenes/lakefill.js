@@ -1,10 +1,7 @@
 import { BAYER, bands, clamp, cloud, disc, gradient, hash, sheet, tower, wrap } from "./pixels";
 
-// The page's own color. The sky and the path fade into it, so the scene has no
-// hard edges.
-const PAPER = "#f5f5f3";
-const SKY = bands([[0, PAPER], [0.4, "#b5dcf0"], [0.7, "#a3d5ee"], [1, "#dcf1f2"]], 14);
-const WATER = bands([[0, "#c0e8ea"], [0.12, "#8fd0e0"], [0.5, "#62b3d3"], [1, "#4a9cc4"]], 12);
+const SKY = bands([[0, "#3f8fd3"], [0.4, "#6db4e4"], [0.75, "#a3d5ee"], [1, "#dcf1f2"]], 14);
+const WATER = bands([[0, "#a9e0e6"], [0.1, "#74c4da"], [0.45, "#469fc8"], [1, "#2f7fb2"]], 12);
 const GLASS = ["#2a7896", "#3f97b3", "#66b7c9", "#94d6da", "#c5eeea", "#f2fdfa"];
 
 // Chicago, down the shore: left edge, width, height, and a mast
@@ -113,10 +110,9 @@ export function lakefill(W, H) {
   const ground = sheet(W, H - G);
   const depth = H - shore;
   const grass = bands([[0, "#86c96b"], [1, "#559f56"]], 5);
-  const path = depth + 5;
+  const path = depth + 10;
   for (let y = 10; y < path; y++) for (let x = 0; x < W; x++) ground.rect(grass[clamp(Math.floor(((y - 10) / (path - 10)) * 4 + BAYER[(y & 3) * 4 + (x & 3)]), 0, 4)], x, y);
   for (let i = 0; i < W / 9; i++) ground.rect(["#ffffff", "#ffe27a", "#c7a5ff"][i % 3], hash(i, 21) * W, 15 + hash(i, 22) * (path - 18), 1, 1);
-  for (let y = path - 5; y < path + 5; y++) for (let x = 0; x < W; x++) if (BAYER[(y & 3) * 4 + (x & 3)] < (y - path + 5) / 5) ground.rect(PAPER, x, y);
   for (let x = -3, i = 0; x < W + 6; i++) {
     const rx = 4 + Math.floor(hash(i, 31) * 4);
     const paint = i % 13 === 5;
@@ -184,7 +180,7 @@ export function lakefill(W, H) {
     g.drawImage(ground.canvas, 0, G);
     for (let i = 0; i < 3; i++) {
       const x = Math.round(wrap(t * 2.2 + i * 13 + W * 0.3, W + 12) - 10);
-      g.drawImage(goose.canvas, x, G + path - 8 - (Math.floor(t * 3 + i) % 2) - (i % 2) * 2);
+      g.drawImage(goose.canvas, x, G + path - 11 - (Math.floor(t * 3 + i) % 2) - (i % 2) * 2);
     }
   };
 }
