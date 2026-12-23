@@ -409,7 +409,7 @@ h1, h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
 /* Things settle into place as they come up the page. */
 @supports (animation-timeline: view()) {
   .station .about-stop, .stops > li > div, .about > *, .exits .hung { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-  @keyframes settle { from { opacity: 0.2; translate: 0 1.25rem; } }
+  @keyframes settle { from { translate: 0 1.75rem; } }
 }
 
 /* The bottom of every page */

@@ -26,7 +26,7 @@ const spans = sections.map(([line]) => {
 
 const transfers = {
   Python: ["Py", "#0039a6"], TypeScript: ["TS", "#b933ad"], JavaScript: ["JS", "#fccc0a", "#000"], React: ["R", "#00add0", "#000"],
-  "Next.js": ["N", "#a7a9ac", "#000"], C: ["C", "#ff6319", "#000"], "C++": ["C+", "#996633"], "C#": ["C#", "#00933c"], ESP32: ["E", "#ee352e"],
+  "Next.js": ["N", "#a7a9ac", "#000"], C: ["C", "#ff6319", "#000"], "C++": ["C+", "#996633"], "C#": ["C#", "#00933c", "#000"], ESP32: ["E", "#ee352e", "#000"],
 };
 const offered = (tags) => tags.filter((tag) => transfers[tag]).slice(0, 3);
 
