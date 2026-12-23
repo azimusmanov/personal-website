@@ -1,5 +1,6 @@
 import Bullet from "@/app/components/Bullet";
 import Go from "@/app/components/Go";
+import { NameSign } from "@/app/components/NameSign";
 import Page from "@/app/components/Page";
 import PixelScene from "@/app/components/PixelScene";
 import StripMap from "@/app/components/StripMap";
@@ -12,7 +13,7 @@ export default function Home() {
       <header className="sign">
         <div className="wrap">
           <p className="hello">{profile.greeting}</p>
-          <h1>{profile.name}</h1>
+          <h1><NameSign /></h1>
           <p className="sub">{profile.tagline}</p>
           <nav className="directory" aria-label="Main">
             {lines.map((l) => (

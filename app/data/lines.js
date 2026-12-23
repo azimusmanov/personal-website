@@ -1,9 +1,8 @@
-// Each page is a line. W, T, and C use the colors the MTA gives those trains'
-// trunk lines. There is no P train, so it gets a color the MTA doesn't use.
+// Each page is a line, in the color the MTA gives that train's trunk line.
 export const lines = [
   { id: "work", href: "/work", letter: "W", label: "Work" }, // Broadway
   { id: "outside", href: "/outside", letter: "T", label: "Outside of tech", tab: "Outside" }, // Second Avenue
-  { id: "projects", href: "/projects", letter: "P", label: "Projects" },
+  { id: "builds", href: "/builds", letter: "B", label: "Builds" }, // Sixth Avenue
   { id: "contact", href: "/contact", letter: "C", label: "Contact" }, // Eighth Avenue
 ];
 

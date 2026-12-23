@@ -16,7 +16,7 @@ const GAP = 63;
 const Y = 126;
 const LAST_PAUSE = 4;
 
-const sections = [["outside", otherWork], ["projects", projects], ["work", jobs]];
+const sections = [["outside", otherWork], ["builds", projects], ["work", jobs]];
 const stops = sections
   .flatMap(([line, items]) => [...items].reverse().map((item) => ({ item, line })))
   .map((stop, i) => ({ ...stop, x: FIRST + i * GAP }));

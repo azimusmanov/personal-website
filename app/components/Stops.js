@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-// Jobs and projects, as stops down one line
+// Jobs and builds, as stops down one line
 export default function Stops({ items }) {
   return (
     <ol className="stops wrap">

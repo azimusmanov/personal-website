@@ -4,6 +4,7 @@ import { links } from "@/app/data/site";
 import { lines } from "@/app/data/lines";
 import Bullet from "./Bullet";
 import Go from "./Go";
+import { NameTag } from "./NameSign";
 
 // The black sign across the top of every page but Home, whose own sign does this
 // job. Phones get the lines along the bottom, where a thumb reaches.
@@ -15,7 +16,7 @@ export default function Header() {
   return (
     <header className="header">
       <div className="wrap">
-        <Go href="/" className="mark">Azim Usmanov</Go>
+        <Go href="/" className="mark"><NameTag /></Go>
         <nav aria-label="Main">
           {lines.map((l) => (
             <Go key={l.id} href={l.href} aria-current={here === l.id ? "page" : undefined}>

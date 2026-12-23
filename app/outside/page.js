@@ -7,7 +7,7 @@ export const metadata = { title: "Outside of tech · Azim Usmanov" };
 
 export default function Outside() {
   return (
-    <Page id="outside" next="projects">
+    <Page id="outside" next="builds">
       <Sign id="outside" title="Outside of tech">Teaching, mostly.</Sign>
       <Stops items={otherWork} />
     </Page>
