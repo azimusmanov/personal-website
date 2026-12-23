@@ -6,16 +6,7 @@ import { lakefill } from "@/app/scenes/lakefill";
 
 const FRAME = 1000 / 20;
 
-// Each scene hears where the page put the things it has to work around.
-const scenes = {
-  lakefill: (W, H, px, box) => {
-    const sign = box.querySelector(".signboard").getBoundingClientRect();
-    const { left, top } = box.getBoundingClientRect();
-    const ground = box.querySelector(".descent").getBoundingClientRect().bottom;
-    return lakefill(W, H, { left: (sign.left - left) / px, top: (sign.top - top) / px, ground: (ground - top) / px });
-  },
-  hudsonYards: (W, H, px, box) => hudsonYards(W, H, { floor: H - box.querySelector(".bench").offsetHeight / px + 1 }),
-};
+const scenes = { lakefill, hudsonYards };
 
 // A small canvas scaled up with hard edges, filling its parent. It only runs
 // while it's on screen.
@@ -48,7 +39,7 @@ export default function PixelScene({ name }) {
 
     const layout = () => {
       const { clientWidth, clientHeight } = box;
-      const px = (clientWidth < 700 ? 3 : clientWidth > 1900 ? 6 : 5) - (name === "hudsonYards" ? 1 : 0);
+      const px = clientWidth < 700 ? 3 : clientWidth > 1900 ? 5 : 4;
       const next = `${clientWidth}x${clientHeight}`;
       if (next === size || !clientWidth) return;
       size = next;
@@ -56,7 +47,7 @@ export default function PixelScene({ name }) {
       canvas.height = Math.ceil(clientHeight / px);
       canvas.style.width = `${canvas.width * px}px`;
       canvas.style.height = `${canvas.height * px}px`;
-      draw = scenes[name](canvas.width, canvas.height, px, box);
+      draw = scenes[name](canvas.width, canvas.height);
       draw(g, time);
     };
 

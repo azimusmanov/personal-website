@@ -113,8 +113,8 @@ const loop = (g, image, width, offset, y) => {
 };
 
 // Hudson Yards on a clear day from a moving train: nearer things go by faster.
-export function hudsonYards(W, H, { floor }) {
-  const base = Math.round(floor);
+export function hudsonYards(W, H) {
+  const base = H;
   const back = sheet(W, H);
   gradient(back, SKY, 0, base);
   const farW = Math.max(W, 330);

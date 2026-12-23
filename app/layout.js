@@ -1,11 +1,10 @@
 import { Arimo, Doto } from "next/font/google";
-import Backdrop from "@/app/components/Backdrop";
 import Header from "@/app/components/Header";
 import "./globals.css";
 
 // Stands in for Helvetica where it isn't installed
 const sans = Arimo({ variable: "--font-sans", subsets: ["latin"] });
-// Round dots, like the LEDs on the train
+// Round dots, like the LEDs on the train. Only used inside signs.
 const led = Doto({ variable: "--font-led", subsets: ["latin"], axes: ["ROND"] });
 
 export const metadata = {
@@ -14,14 +13,13 @@ export const metadata = {
   icons: { icon: "/favicon.svg" },
 };
 
-export const viewport = { themeColor: "#000000" };
+export const viewport = { themeColor: "#0c0c0d" };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${led.variable}`}>
       <body>
         <a href="#main" className="skip">Skip to content</a>
-        <Backdrop />
         <Header />
         {children}
       </body>

@@ -1,7 +1,10 @@
 import { BAYER, bands, clamp, cloud, disc, gradient, hash, sheet, tower, wrap } from "./pixels";
 
-const SKY = bands([[0, "#2f7fcb"], [0.35, "#57a6e0"], [0.7, "#93cdee"], [1, "#d8f0f3"]], 16);
-const WATER = bands([[0, "#a9e0e6"], [0.08, "#6cc0d8"], [0.35, "#3f9cc6"], [1, "#2674ab"]], 14);
+// The page's own color. The sky and the path fade into it, so the scene has no
+// hard edges.
+const PAPER = "#f5f5f3";
+const SKY = bands([[0, PAPER], [0.4, "#b5dcf0"], [0.7, "#a3d5ee"], [1, "#dcf1f2"]], 14);
+const WATER = bands([[0, "#c0e8ea"], [0.12, "#8fd0e0"], [0.5, "#62b3d3"], [1, "#4a9cc4"]], 12);
 const GLASS = ["#2a7896", "#3f97b3", "#66b7c9", "#94d6da", "#c5eeea", "#f2fdfa"];
 
 // Chicago, down the shore: left edge, width, height, and a mast
@@ -77,20 +80,19 @@ function sailboat(flip) {
 const GOOSE = ["......kk.", ".....kwko", ".....kk..", ".....kk..", ".bbbbbk..", "wbbbbbb..", ".wbbbb...", "...o.o..."];
 const FEATHERS = { k: "#26282c", w: "#ffffff", b: "#8b7765", o: "#e8963a" };
 
-// A clear day on the Lakefill, looking down the lake to Chicago. `house` is
-// where the station stands: its sign's top edge, its ground, and its left side.
-export function lakefill(W, H, house) {
-  const narrow = house.left < 12;
-  const horizon = Math.round(house.top - (narrow ? 5 : 3));
-  const shore = Math.round(narrow ? house.ground - 14 : horizon + (H - horizon) * 0.56);
+// A clear day on the Lakefill, looking down the lake to Chicago.
+export function lakefill(W, H) {
+  const narrow = W < 180;
+  const horizon = Math.round(H * 0.58);
+  const shore = Math.round(H * 0.8);
   const city = skyline();
-  const cityX = Math.round(narrow ? W * 0.08 : house.left * 0.55);
-  const hubW = Math.round(narrow ? W * 0.62 : clamp(W * 0.46, 90, 150));
-  const hubH = Math.round(narrow ? hubW * 0.44 : clamp(hubW * 0.36, 30, horizon * 0.72));
-  const hubX = Math.round(W - hubW - (narrow ? 1 : W * 0.025));
+  const cityX = Math.round(narrow ? -16 : W * 0.2);
+  const hubW = Math.round(clamp(W * 0.3, 62, 116));
+  const hubH = Math.round(Math.min(hubW * 0.36, horizon * 0.72));
+  const hubX = Math.round(narrow ? W - hubW - 1 : W * 0.86 - hubW);
   const landX = hubX - 10;
   const building = hub(hubW, hubH);
-  const sun = narrow ? { x: W * 0.2, y: horizon * 0.42, r: 8 } : { x: house.left * 0.62, y: horizon * 0.33, r: 11 };
+  const sun = { x: W * (narrow ? 0.42 : 0.115), y: horizon * (narrow ? 0.4 : 0.46), r: narrow ? 5 : 7 };
 
   // What never moves is drawn once.
   const back = sheet(W, H);
@@ -111,25 +113,23 @@ export function lakefill(W, H, house) {
   const ground = sheet(W, H - G);
   const depth = H - shore;
   const grass = bands([[0, "#86c96b"], [1, "#559f56"]], 5);
-  const path = Math.round(depth * 0.5) + 10;
+  const path = depth + 5;
   for (let y = 10; y < path; y++) for (let x = 0; x < W; x++) ground.rect(grass[clamp(Math.floor(((y - 10) / (path - 10)) * 4 + BAYER[(y & 3) * 4 + (x & 3)]), 0, 4)], x, y);
   for (let i = 0; i < W / 9; i++) ground.rect(["#ffffff", "#ffe27a", "#c7a5ff"][i % 3], hash(i, 21) * W, 15 + hash(i, 22) * (path - 18), 1, 1);
-  ground.rect("#f3f1ea", 0, path, W, 1);
-  ground.rect("#dcdad3", 0, path + 1, W, H);
-  for (let x = 6; x < W; x += 22) ground.rect("#c6c4be", x, path + 1, 1, H);
+  for (let y = path - 5; y < path + 5; y++) for (let x = 0; x < W; x++) if (BAYER[(y & 3) * 4 + (x & 3)] < (y - path + 5) / 5) ground.rect(PAPER, x, y);
   for (let x = -3, i = 0; x < W + 6; i++) {
-    const rx = 5 + Math.floor(hash(i, 31) * 5);
-    const paint = i % 6 === 1;
-    boulder(ground, x + rx, 9 + (i % 2), rx, 5 + Math.floor(hash(i, 34) * 2), paint ? PAINT[(i / 6) & 1] : STONE[i % 2], paint);
+    const rx = 4 + Math.floor(hash(i, 31) * 4);
+    const paint = i % 13 === 5;
+    boulder(ground, x + rx, 9 + (i % 2), rx, 4 + Math.floor(hash(i, 34) * 2), paint ? PAINT[(i / 13) & 1] : STONE[i % 2], paint);
     x += rx * 1.7;
   }
 
   const clouds = Array.from({ length: Math.ceil(W / 75) + 1 }, (_, i) => ({
-    image: cloud(i + 3, ["#ffffff", "#f2f9fc", "#c9e3ef"]), x: (i + hash(i, 41) * 0.6) * 75, y: horizon * (0.06 + hash(i, 42) * 0.36), speed: 0.8 + hash(i, 43) * 0.6,
+    image: cloud(i + 3, ["#ffffff", "#f2f9fc", "#c9e3ef"]), x: (i + hash(i, 41) * 0.6) * 75, y: horizon * (0.14 + hash(i, 42) * 0.34), speed: 0.8 + hash(i, 43) * 0.6,
   }));
   const boats = narrow ? [] : [
-    { image: sailboat(false), x: house.left * 0.4, y: horizon + (shore - horizon) * 0.22, speed: 1.1, bob: 0 },
-    { image: sailboat(true), x: W - house.left * 0.55, y: horizon + (shore - horizon) * 0.38, speed: -1.3, bob: 2 },
+    { image: sailboat(false), x: W * 0.42, y: horizon - 15, speed: 1.1, bob: 0 },
+    { image: sailboat(true), x: W * 0.93, y: horizon - 12, speed: -1.3, bob: 2 },
   ];
   const goose = sheet(9, 8);
   GOOSE.forEach((row, y) => [...row].forEach((c, x) => FEATHERS[c] && goose.rect(FEATHERS[c], x, y)));
@@ -183,7 +183,7 @@ export function lakefill(W, H, house) {
 
     g.drawImage(ground.canvas, 0, G);
     for (let i = 0; i < 3; i++) {
-      const x = Math.round(wrap(t * 2.2 + i * 13 + (narrow ? 2 : house.left * 0.2), W + 12) - 10);
+      const x = Math.round(wrap(t * 2.2 + i * 13 + W * 0.3, W + 12) - 10);
       g.drawImage(goose.canvas, x, G + path - 8 - (Math.floor(t * 3 + i) % 2) - (i % 2) * 2);
     }
   };

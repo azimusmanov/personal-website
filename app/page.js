@@ -1,17 +1,31 @@
-import Entrance from "@/app/components/Entrance";
+import Bullet from "@/app/components/Bullet";
+import Go from "@/app/components/Go";
 import Page from "@/app/components/Page";
+import PixelScene from "@/app/components/PixelScene";
 import StripMap from "@/app/components/StripMap";
-import { profile } from "@/app/data/site";
+import { lines } from "@/app/data/lines";
+import { links, profile } from "@/app/data/site";
 
 export default function Home() {
   return (
     <Page id="home">
-      <Entrance />
+      <header className="sign">
+        <div className="wrap">
+          <p className="hello">{profile.greeting}</p>
+          <h1>{profile.name}</h1>
+          <p className="sub">{profile.tagline}</p>
+          <nav className="directory" aria-label="Main">
+            {lines.map((l) => (
+              <Go key={l.id} href={l.href}><Bullet id={l.id} /><span>{l.label}</span></Go>
+            ))}
+            <a href={links.cv} target="_blank" rel="noopener noreferrer"><span>CV</span></a>
+          </nav>
+        </div>
+      </header>
 
-      <section className="wrap mapped" aria-labelledby="map-h">
-        <h2 id="map-h">The map</h2>
-        <StripMap />
-      </section>
+      <div className="wrap mapped"><StripMap /></div>
+
+      <div className="lake"><PixelScene name="lakefill" /></div>
 
       <section className="wrap about" aria-labelledby="about-h">
         <div>
@@ -19,7 +33,7 @@ export default function Home() {
           <p>{profile.about}</p>
           <p>{profile.outside}</p>
         </div>
-        <dl className="board">
+        <dl>
           <div><dt>Currently</dt><dd>{profile.currently}</dd></div>
           <div><dt>Next</dt><dd>{profile.next}</dd></div>
           <div>
