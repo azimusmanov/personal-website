@@ -22,7 +22,7 @@ const ROUTE = [
 ];
 const [first, ...rest] = profile.name;
 const text = typeset(rest.join("").toUpperCase(), font);
-const [TEXT_X, TEXT_Y] = [15, 12]; // on the same baseline as the big letter
+const [TEXT_X, TEXT_Y] = [15, 6.5]; // centered on the big letter, half a dot off its grid
 const [W, H] = [TEXT_X + text.width + 1, 22];
 const d = dots(ROUTE, 1, 1) + text.draw(TEXT_X, TEXT_Y);
 
@@ -35,7 +35,8 @@ export default function NameSign() {
           <filter id="halo" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="0.75" /></filter>
           <pattern id="led-off" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx="0.5" cy="0.5" r="0.3" /></pattern>
         </defs>
-        <path className="unlit" fill="url(#led-off)" d={`M0 0H14V11H${W}V${H}H0Z`} />
+        <rect className="unlit" fill="url(#led-off)" width="14" height={H} />
+        <rect className="unlit" fill="url(#led-off)" transform="translate(0 0.5)" x="14" y="5" width={W - 14} height="11" />
         <path className="halo" d={d} filter="url(#halo)" />
         <path className="dot" d={d} />
         <path className="hot" d={d} />
