@@ -1,6 +1,4 @@
-import Bullet from "@/app/components/Bullet";
 import Entrance from "@/app/components/Entrance";
-import Go from "@/app/components/Go";
 import Page from "@/app/components/Page";
 import StripMap from "@/app/components/StripMap";
 import { profile } from "@/app/data/site";
@@ -27,10 +25,6 @@ export default function Home() {
           <div>
             <dt>Previously</dt>
             {profile.previously.map((item) => <dd key={item}>{item}</dd>)}
-          </div>
-          <div className="more">
-            <dt>More</dt>
-            <dd><Go href="/work"><Bullet id="work" />Work</Go><Go href="/projects"><Bullet id="projects" />Projects</Go></dd>
           </div>
         </dl>
       </section>

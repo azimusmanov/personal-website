@@ -14,6 +14,7 @@ precision highp float;
 uniform vec2 uSize;
 uniform float uScale;
 uniform float uTime;
+uniform vec2 uPointer;
 uniform float uScene[${SCENES}];
 
 const vec3 RED = vec3(0.85, 0.14, 0.26);
@@ -44,18 +45,22 @@ float one(vec2 f) {
 }
 
 // Binary, falling
-float rain(vec2 p, float rising) {
+float rain(vec2 p, float rising, float size) {
+  p /= size;
   vec2 cell = vec2(17.0, 22.0);
   vec2 id = floor(p / cell);
   vec2 f = (fract(p / cell) - 0.5) * cell;
-  float rows = ceil(uSize.y / cell.y);
+  float rows = ceil(uSize.y / size / cell.y);
   float row = mix(id.y, rows - id.y, rising);
   float h = hash(vec2(id.x, 3.0));
   float len = 9.0 + 16.0 * hash(vec2(id.x, 7.0));
   float behind = mod(floor(uTime * (1.5 + 3.0 * h)) + h * 313.0 - row, rows + len + 14.0 * h);
   float lit = max(0.0, 1.0 - behind / len);
   float bit = hash(id + floor(uTime * 0.3 + h * 9.0) * 17.0);
-  return mix(zero(f), one(f), step(0.5, bit)) * lit * lit;
+  vec2 d = (id + 0.5) * cell * size - uPointer;
+  float near = exp(-dot(d, d) / 16000.0);
+  float head = smoothstep(1.5, 0.0, behind) * 0.5;
+  return mix(zero(f), one(f), step(0.5, bit)) * (lit * lit + head + near * (0.35 + 0.5 * bit));
 }
 
 // Tunnel lights going by
@@ -110,15 +115,14 @@ void main() {
   col += PURPLE * exp(-glow * glow * 5.0) * (0.07 + 0.09 * uScene[0]);
 
   float art = 0.0;
-  if (uScene[0] > 0.01) art += uScene[0] * rain(p, 0.0) * 0.8;
   if (uScene[1] > 0.01) art += uScene[1] * tunnel(p);
   if (uScene[2] > 0.01) art += uScene[2] * strings(p) * 0.75;
-  if (uScene[3] > 0.01) art += uScene[3] * rings(p) * 0.5;
-  if (uScene[4] > 0.01) art += uScene[4] * rain(p, 1.0) * 0.8;
+  if (uScene[3] > 0.01) art += uScene[3] * (rain(p, 0.0, 1.0) * 1.5 + rain(p + vec2(40.0, 90.0), 0.0, 1.9) * 0.55 + rings(p) * 0.22);
+  if (uScene[4] > 0.01) art += uScene[4] * rain(p, 1.0, 1.0) * 0.5;
 
   // Barely there behind the text, a little stronger in the margins.
   float middle = smoothstep(uSize.x * 0.5, uSize.x * 0.36, abs(p.x - uSize.x * 0.5));
-  col += across(uv.x) * art * mix(0.42, 0.09, middle);
+  col += across(uv.x) * art * mix(0.42 + uScene[3] * mix(0.2, -0.2, narrow), 0.09 + 0.05 * uScene[3] * narrow, middle);
 
   col += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);

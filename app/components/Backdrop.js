@@ -27,7 +27,7 @@ function setUp(canvas) {
   gl.enableVertexAttribArray(corner);
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
   const at = {};
-  for (const name of ["Size", "Scale", "Time", "Scene"]) at[name] = gl.getUniformLocation(program, `u${name}`);
+  for (const name of ["Size", "Scale", "Time", "Scene", "Pointer"]) at[name] = gl.getUniformLocation(program, `u${name}`);
   return { gl, at };
 }
 
@@ -55,7 +55,16 @@ export default function Backdrop() {
     let last = 0;
     let time = 40;
 
+    const pointer = { x: -999, y: -999, tx: -999, ty: -999 };
+    const onMove = (e) => {
+      if (e.pointerType === "touch") return;
+      if (pointer.x < -900) pointer.x = e.clientX, pointer.y = e.clientY;
+      pointer.tx = e.clientX;
+      pointer.ty = e.clientY;
+    };
+
     const draw = () => {
+      gl.uniform2f(at.Pointer, pointer.x, pointer.y);
       gl.uniform1f(at.Time, time);
       gl.uniform1fv(at.Scene, weights);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -68,6 +77,9 @@ export default function Backdrop() {
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
       if (!still) time += dt;
+      const follow = 1 - Math.exp(-dt * 8);
+      pointer.x += (pointer.tx - pointer.x) * follow;
+      pointer.y += (pointer.ty - pointer.y) * follow;
       const step = still ? 1 : 1 - Math.exp(-dt * 3.2);
       for (let i = 0; i < SCENES; i++) weights[i] += ((i === target.current ? 1 : 0) - weights[i]) * step;
       draw();
@@ -91,12 +103,14 @@ export default function Backdrop() {
     };
 
     wake.current = request;
+    window.addEventListener("pointermove", onMove, { passive: true });
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
     const unsubscribe = subscribe(request);
     request();
     return () => {
       wake.current = null;
+      window.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(frame);
       observer.disconnect();
       unsubscribe();

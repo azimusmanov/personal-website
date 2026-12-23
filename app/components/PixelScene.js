@@ -11,7 +11,8 @@ const scenes = {
   lakefill: (W, H, px, box) => {
     const sign = box.querySelector(".signboard").getBoundingClientRect();
     const { left, top } = box.getBoundingClientRect();
-    return lakefill(W, H, { left: (sign.left - left) / px, top: (sign.top - top) / px });
+    const ground = box.querySelector(".descent").getBoundingClientRect().bottom;
+    return lakefill(W, H, { left: (sign.left - left) / px, top: (sign.top - top) / px, ground: (ground - top) / px });
   },
   hudsonYards: (W, H, px, box) => hudsonYards(W, H, { floor: H - box.querySelector(".bench").offsetHeight / px + 1 }),
 };
@@ -47,7 +48,7 @@ export default function PixelScene({ name }) {
 
     const layout = () => {
       const { clientWidth, clientHeight } = box;
-      const px = clientWidth < 700 ? 2 : clientWidth > 2200 ? 4 : 3;
+      const px = (clientWidth < 700 ? 3 : clientWidth > 1900 ? 6 : 5) - (name === "hudsonYards" ? 1 : 0);
       const next = `${clientWidth}x${clientHeight}`;
       if (next === size || !clientWidth) return;
       size = next;
