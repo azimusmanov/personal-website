@@ -62,6 +62,11 @@ h1, h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 .header nav { display: flex; gap: clamp(0.8rem, 2vw, 1.75rem); }
 .header a { display: flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
 .header .mark { margin-right: auto; font-size: 1.15rem; letter-spacing: -0.02em; }
+/* His name as a row of bullets, or two where the menu needs the room */
+.name-bullets { --size: 1.6rem; display: flex; gap: calc(var(--size) * 0.12) calc(var(--size) * 0.5); }
+.name-bullets span { display: flex; gap: calc(var(--size) * 0.12); }
+.name-bullets i { display: grid; place-items: center; width: var(--size); height: var(--size); border-radius: 50%; font-size: calc(var(--size) * 0.62); font-style: normal; font-weight: 700; line-height: 1; letter-spacing: 0; transition: translate 0.25s var(--out); }
+.mark:hover i { translate: 0 -2px; }
 .header .bullet { transition: box-shadow 0.25s; }
 .header nav a:is(:hover, [aria-current]) .bullet { box-shadow: 0 0 0 2px var(--sign), 0 0 0 4px var(--paper); }
 .cv:hover, .directory a:hover span:last-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
@@ -77,18 +82,13 @@ h1, h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 
 /* His name in LEDs */
 .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.led-sign { display: block; height: auto; }
-.led-sign path { fill: none; stroke-linecap: round; }
+.led-sign { display: block; width: 100%; max-width: 54rem; height: auto; margin-left: -0.6%; }
+.led-sign path:not(.unlit) { fill: none; stroke-linecap: round; }
 .halo { stroke: #ff9d00; stroke-width: 1.7; opacity: 0.5; }
 .dot { stroke: #ffb414; stroke-width: 0.92; }
 .hot { stroke: #ffee70; stroke-width: 0.58; }
 .unlit { opacity: 0.09; }
 .led-sign pattern circle { fill: #ffc86b; }
-.one-line { width: 100%; max-width: 56rem; margin-left: -0.6%; }
-.two-line { display: none; }
-.tag { width: 10.125rem; transition: filter 0.2s; }
-.tag .hot { stroke: #ffdf4d; stroke-width: 0.8; }
-.mark:hover .tag { filter: brightness(1.2) drop-shadow(0 0 4px rgb(255 160 0 / 0.7)); }
 
 /* Home */
 .home .sign > .wrap { padding-block: clamp(2.25rem, 4vw, 3rem) clamp(0.75rem, 1.4vw, 1rem); }
@@ -321,6 +321,7 @@ footer button:hover { color: var(--ink); text-decoration: underline; text-underl
 
 @media (max-width: 47.99rem) {
   :root { --bar: 3.5rem; }
+  .name-bullets { --size: clamp(1.05rem, 5.6vw, 1.6rem); }
   .header nav {
     position: fixed;
     inset: auto 0 0;
@@ -339,8 +340,6 @@ footer button:hover { color: var(--ink); text-decoration: underline; text-underl
   .page:not(.home) footer { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
   /* Dots this small need to touch to look lit. */
   .yellow, .white { stroke-width: 1.12; }
-  .one-line { display: none; }
-  .two-line { display: block; width: 100%; max-width: 30rem; }
   /* The screen scrolls away under the header, and the LEDs stay. */
   .display { top: calc(var(--bar) - 7.25rem); padding-block: 0; }
   .display .wrap { padding-inline: 0; }
@@ -367,6 +366,9 @@ footer button:hover { color: var(--ink); text-decoration: underline; text-underl
 @media (max-height: 34rem) {
   .display { position: relative; top: 0; }
   .builds .stops > li { scroll-margin-top: 0; }
+}
+@media (min-width: 48rem) and (max-width: 67.99rem) {
+  .name-bullets { --size: 1.3rem; flex-direction: column; }
 }
 @media (min-width: 48rem) {
   .stops > li { grid-template-columns: minmax(12rem, 4fr) 7fr 5.5rem; }

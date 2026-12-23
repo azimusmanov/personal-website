@@ -3,6 +3,7 @@ import { dots, typeset } from "@/app/lib/dots";
 
 // The amber side sign of an R160, copied dot for dot from photos of the real
 // ones: destinations are nine LEDs tall, beside a route letter that's twenty.
+// Here the route letter is also the first letter of the name.
 const font = {
   A: "001100 011110 110011 110011 110011 111111 110011 110011 110011",
   Z: "111111 000011 000011 000110 001100 011000 110000 110000 111111",
@@ -19,60 +20,26 @@ const ROUTE = [
   "011100001110", "111100001111", "111000000111", "111000000111", "111000000111", "111111111111", "111111111111",
   "111111111111", "111000000111", "111000000111", "111000000111", "111000000111", "111000000111",
 ];
-const TALL = 9;
-const TEXT_X = 17;
+const [first, ...rest] = profile.name;
+const text = typeset(rest.join("").toUpperCase(), font);
+const [TEXT_X, TEXT_Y] = [15, 12]; // on the same baseline as the big letter
+const [W, H] = [TEXT_X + text.width + 1, 22];
+const d = dots(ROUTE, 1, 1) + text.draw(TEXT_X, TEXT_Y);
 
-// A halo, the LED, and its hot center
-function Lit({ d, glow }) {
+export default function NameSign() {
   return (
     <>
-      {glow && <path className="halo" d={d} filter={`url(#${glow})`} />}
-      <path className="dot" d={d} />
-      <path className="hot" d={d} />
-    </>
-  );
-}
-
-function Sign({ id, lines, className }) {
-  const set = lines.map((line) => typeset(line, font));
-  const wide = Math.max(...set.map((s) => s.width));
-  const step = TALL + 2;
-  const top = Math.floor((22 - lines.length * step) / 2);
-  const [w, h] = [TEXT_X + wide + 1, 22];
-  const d = dots(ROUTE, 1, 1) + set.map((s, i) => s.draw(TEXT_X, 1 + top + i * step)).join("");
-  return (
-    <svg className={`led-sign ${className}`} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
-      <defs>
-        <filter id={id} x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="0.75" /></filter>
-        <pattern id={`${id}-off`} width="1" height="1" patternUnits="userSpaceOnUse"><circle cx="0.5" cy="0.5" r="0.3" /></pattern>
-      </defs>
-      <rect className="unlit" fill={`url(#${id}-off)`} width="14" height="22" />
-      <rect className="unlit" fill={`url(#${id}-off)`} x={TEXT_X - 1} y={top} width={wide + 2} height={lines.length * step} />
-      <Lit d={d} glow={id} />
-    </svg>
-  );
-}
-
-const name = profile.name.toUpperCase();
-
-// One line where there's room, two beside the route letter on a phone
-export function NameSign() {
-  return (
-    <>
-      <span className="said">{profile.name}</span>
-      <Sign id="led-wide" className="one-line" lines={[name]} />
-      <Sign id="led-tall" className="two-line" lines={name.split(" ")} />
-    </>
-  );
-}
-
-// The same letters, small, for the top of every page
-export function NameTag() {
-  const text = typeset(name, font);
-  return (
-    <>
-      <span className="said">{profile.name}</span>
-      <svg className="led-sign tag" viewBox={`0 0 ${text.width} ${TALL}`} aria-hidden="true"><Lit d={text.draw(0, 0)} /></svg>
+      <span className="said">{first + rest.join("")}</span>
+      <svg className="led-sign" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        <defs>
+          <filter id="halo" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="0.75" /></filter>
+          <pattern id="led-off" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx="0.5" cy="0.5" r="0.3" /></pattern>
+        </defs>
+        <path className="unlit" fill="url(#led-off)" d={`M0 0H14V11H${W}V${H}H0Z`} />
+        <path className="halo" d={d} filter="url(#halo)" />
+        <path className="dot" d={d} />
+        <path className="hot" d={d} />
+      </svg>
     </>
   );
 }

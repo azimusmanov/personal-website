@@ -1,6 +1,6 @@
 import Bullet from "@/app/components/Bullet";
 import Go from "@/app/components/Go";
-import { NameSign } from "@/app/components/NameSign";
+import NameSign from "@/app/components/NameSign";
 import Page from "@/app/components/Page";
 import PixelScene from "@/app/components/PixelScene";
 import StripMap from "@/app/components/StripMap";
