@@ -9,7 +9,7 @@ export default function Outside() {
   return (
     <Page id="outside" next="builds">
       <Sign id="outside" title="Outside of tech">Teaching, mostly.</Sign>
-      <RollSigns jobs={otherWork} line="outside" />
+      <RollSigns jobs={otherWork} />
     </Page>
   );
 }

@@ -144,7 +144,7 @@ h1, h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 .about h2 { font-size: clamp(1.75rem, 3.4vw, 2.25rem); }
 .about p { max-width: 36rem; margin-top: 1rem; }
 /* A piece of the map's paper */
-.paper, .card { --ink: #1c1a17; --soft: #5e5548; --hair: rgb(60 45 25 / 0.2); background: var(--card); color: var(--ink); }
+.paper { --ink: #1c1a17; --soft: #5e5548; --hair: rgb(60 45 25 / 0.2); background: var(--card); color: var(--ink); }
 .about dl { align-self: start; padding: 0.5rem 1.5rem; border-radius: 4px; }
 .about dl > div { display: grid; gap: 0 1.25rem; padding: 0.95rem 0; }
 .about dl > div + div { border-top: 1px solid var(--hair); }
@@ -240,38 +240,19 @@ h1, h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 .tags { display: flex; flex-wrap: wrap; margin-top: 0.7rem; color: var(--soft); font-size: 0.9375rem; }
 .tags li:not(:last-child)::after { content: "·"; margin-inline: 0.5em; }
 
-/* Outside of tech: the side of an R32 */
-.fluted {
-  padding-block: clamp(1.25rem, 2.6vw, 2.25rem);
-  border-bottom: 1px solid #55514b;
-  background: linear-gradient(90deg, rgb(20 16 10 / 0.28), transparent 22% 78%, rgb(20 16 10 / 0.28)), repeating-linear-gradient(180deg, #6f6a62 0, #a8a298 2px, #dcd6cb 5px, #b4aea3 8px, #7b766d 12px, #57534c 14px);
-}
-.steel {
-  position: relative;
-  display: grid;
-  gap: clamp(1.25rem, 2.2vw, 1.75rem);
-  width: min(100% - 1.5rem, 70rem);
-  margin-inline: auto;
-  padding: clamp(1.25rem, 2.6vw, 2.25rem);
-  border: 1px solid #5f5a52;
-  background: linear-gradient(104deg, #a09a8f, #c2bcb0 30%, #aaa498 55%, #bab4a8 78%, #9b958a);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
-}
-/* Rivets around the edge */
-.steel::before { --rivet: radial-gradient(circle, #6a645a 1.4px, rgb(255 255 255 / 0.35) 1.6px 2.1px, transparent 2.6px); content: ""; position: absolute; inset: 0.2rem; background: var(--rivet) 0 0 / 3rem 0.6rem repeat-x, var(--rivet) 0 100% / 3rem 0.6rem repeat-x; pointer-events: none; }
-.steel > li { display: grid; gap: 0.75rem; scroll-margin-top: calc(var(--bar) + 1rem); }
-.roll { position: relative; display: grid; align-items: center; min-height: 6.75rem; overflow: hidden; border: 4px solid #0b0b0a; border-radius: 1.1rem; background: #181816; box-shadow: 0 0 0 1px #827c72, 0 0 0 4px #8f897e, 0 0 0 5px #6a655c; }
-/* The glass over it */
-.roll::after { content: ""; position: absolute; inset: 0; border-radius: 0.8rem; background: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.03) 22%, transparent 23%), linear-gradient(112deg, transparent 58%, rgb(255 255 255 / 0.05) 58.3% 74%, transparent 74.3%); box-shadow: inset 0 6px 12px rgb(0 0 0 / 0.7), inset 0 -5px 10px rgb(0 0 0 / 0.5); pointer-events: none; }
-.curtain { display: grid; grid-template-columns: auto 1fr; padding: 0.9rem clamp(1rem, 4vw, 2rem); color: #f3f0e8; font-size: clamp(1rem, 5.2vw, 1.65rem); line-height: 1.16; letter-spacing: -0.005em; animation: roll 1.5s cubic-bezier(0.3, 0.1, 0.2, 1) backwards; animation-delay: calc(var(--i) * 0.18s); }
+/* Outside of tech: R32 rollsigns */
+.rolls { display: grid; gap: clamp(2.5rem, 4.5vw, 3.5rem); padding-block: clamp(2rem, 4vw, 3.25rem); }
+.rolls > li { display: grid; gap: 1.25rem; scroll-margin-top: calc(var(--bar) + 1rem); }
+.roll { display: grid; align-items: center; align-self: start; min-height: 7.5rem; overflow: hidden; border: 3px solid #8f897e; border-radius: 1.1rem; background: var(--sign); }
+.curtain { padding: 0.9rem clamp(1rem, 4vw, 2rem); color: #f3f0e8; font-size: clamp(1rem, 5.2vw, 1.65rem); line-height: 1.16; letter-spacing: -0.005em; animation: roll 1.5s cubic-bezier(0.3, 0.1, 0.2, 1) backwards; animation-delay: calc(var(--i) * 0.18s); }
 @keyframes roll { from { transform: translateY(-420%); } }
-.curtain h2, .curtain p { grid-column: 2; font-size: inherit; font-weight: 600; line-height: inherit; letter-spacing: inherit; }
-.curtain .bullet { grid-row: 1 / span 2; align-self: center; margin-right: 0.6em; font-size: 1.35em; }
-.card { display: grid; grid-template-columns: 1fr auto; gap: 0.7rem 1.5rem; align-content: center; padding: 1.1rem 1.35rem; border-radius: 0.6rem; box-shadow: 0 0 0 1px #6a655c; }
-.card .role { margin-top: 0; }
-.card img { width: auto; max-width: 5.5rem; height: 3rem; object-fit: contain; object-position: right top; }
-.card :is(.does, .tags) { grid-column: 1 / -1; }
-.card .tags { margin-top: 0; }
+.curtain :is(h2, p) { font-size: inherit; font-weight: 600; line-height: inherit; letter-spacing: inherit; }
+.job { display: grid; grid-template-columns: 1fr auto; gap: 0.7rem 1.5rem; align-content: start; }
+.job :is(.role, .tags) { margin-top: 0; }
+.job img { width: auto; max-width: 5.5rem; height: 3rem; object-fit: contain; object-position: right top; }
+/* Drawn in black, so turned white for the dark page */
+.job img[src*="kumon"] { filter: invert(1); }
+.job :is(.does, .tags) { grid-column: 1 / -1; }
 
 /* Contact: a bus stop */
 .bus-stop {
@@ -376,7 +357,7 @@ footer button:hover { color: var(--ink); text-decoration: underline; text-underl
   .about dd { grid-column: 2; }
 }
 @media (min-width: 64rem) {
-  .steel > li { grid-template-columns: 27rem 1fr; gap: 1.5rem; }
+  .rolls > li { grid-template-columns: 27rem 1fr; gap: 3rem; }
   .about { grid-template-columns: 1fr 1fr; gap: 4.5rem; }
 }
 
