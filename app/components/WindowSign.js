@@ -1,66 +1,92 @@
-// The side window sign of an R142A or R188. The letters are lit through a row of
-// colored mosaic tiles, green at the ends and warm in the middle, with the route
-// in a taller tile of its own.
-const glyphs = {
-  A: "01110 10001 10001 11111 10001 10001 10001", B: "11110 10001 10001 11110 10001 10001 11110",
-  C: "01110 10001 10000 10000 10000 10001 01110", D: "11110 10001 10001 10001 10001 10001 11110",
-  E: "11111 10000 10000 11110 10000 10000 11111", F: "11111 10000 10000 11110 10000 10000 10000",
-  G: "01110 10001 10000 10111 10001 10001 01110", H: "10001 10001 10001 11111 10001 10001 10001",
-  I: "01110 00100 00100 00100 00100 00100 01110", J: "00111 00010 00010 00010 00010 10010 01100",
-  K: "10001 10010 10100 11000 10100 10010 10001", L: "10000 10000 10000 10000 10000 10000 11111",
-  M: "10001 11011 10101 10101 10001 10001 10001", N: "10001 11001 10101 10011 10001 10001 10001",
-  O: "01110 10001 10001 10001 10001 10001 01110", P: "11110 10001 10001 11110 10000 10000 10000",
-  Q: "01110 10001 10001 10001 10101 10010 01101", R: "11110 10001 10001 11110 10100 10010 10001",
-  S: "01111 10000 10000 01110 00001 00001 11110", T: "11111 00100 00100 00100 00100 00100 00100",
-  U: "10001 10001 10001 10001 10001 10001 01110", V: "10001 10001 10001 10001 10001 01010 00100",
-  W: "10001 10001 10001 10101 10101 10101 01010", X: "10001 10001 01010 00100 01010 10001 10001",
-  Y: "10001 10001 01010 00100 00100 00100 00100", Z: "11111 00001 00010 00100 01000 10000 11111",
- 2: "01110 10001 00001 00010 00100 01000 11111", 7: "11111 00001 00010 00010 00100 00100 00100",
-  ":": "00000 00100 00100 00000 00100 00100 00000", ",": "00000 00000 00000 00000 00110 00110 00100",
-  "/": "00001 00001 00010 00100 01000 10000 10000", "'": "00110 00110 00100 00000 00000 00000 00000",
+import { dots, typeset } from "@/app/lib/dots";
+
+// The side sign of an R211, copied dot for dot from a photo: a full-color route
+// bullet on a panel 32 LEDs square, then two lines of white letters, twelve
+// LEDs tall, on a finer panel beside it.
+const font = {
+  A: "00111100 01111110 11100111 11000011 11000011 11000011 11111111 11111111 11000011 11000011 11000011 11000011",
+  B: "11111100 11111110 11000111 11000011 11000110 11111100 11111110 11000111 11000011 11000111 11111110 11111100",
+  C: "00111100 01111110 11100111 11000011 11000000 11000000 11000000 11000000 11000011 11100111 01111110 00111100",
+  D: "11111100 11111110 11000111 11000011 11000011 11000011 11000011 11000011 11000011 11000111 11111110 11111100",
+  E: "11111111 11111111 11000000 11000000 11000000 11111110 11111110 11000000 11000000 11000000 11111111 11111111",
+  G: "00111100 01111110 11100111 11000011 11000000 11001111 11001111 11000011 11000011 11100111 01111110 00111100",
+  H: "11000011 11000011 11000011 11000011 11000011 11111111 11111111 11000011 11000011 11000011 11000011 11000011",
+  I: "111111 111111 001100 001100 001100 001100 001100 001100 001100 001100 111111 111111",
+  L: "11000000 11000000 11000000 11000000 11000000 11000000 11000000 11000000 11000000 11000000 11111111 11111111",
+  M: "1100000011 1110000111 1111001111 1111111111 1101111011 1100110011 1100000011 1100000011 1100000011 1100000011 1100000011 1100000011",
+  N: "11000011 11100011 11100011 11110011 11110011 11011011 11011011 11001111 11001111 11000111 11000111 11000011",
+  O: "00111100 01111110 11100111 11000011 11000011 11000011 11000011 11000011 11000011 11100111 01111110 00111100",
+  P: "11111100 11111110 11000111 11000011 11000011 11000111 11111110 11111100 11000000 11000000 11000000 11000000",
+  R: "11111100 11111110 11000111 11000011 11000011 11000111 11111110 11111100 11001100 11001110 11000111 11000011",
+  S: "00111100 01111110 11100111 11000011 11100000 01111100 00111110 00000111 11000011 11100111 01111110 00111100",
+  T: "11111111 11111111 00011000 00011000 00011000 00011000 00011000 00011000 00011000 00011000 00011000 00011000",
+  U: "11000011 11000011 11000011 11000011 11000011 11000011 11000011 11000011 11000011 11100111 01111110 00111100",
+  V: "11000011 11000011 11000011 11000011 11000011 11000011 11000011 11000011 11100111 01111110 00111100 00011000",
+  W: "1100000011 1100000011 1100000011 1100000011 1100000011 1100000011 1100110011 1101111011 1111111111 1111001111 1110000111 1100000011",
+  X: "11000011 11000011 11000011 11100111 01100110 00111100 00111100 01100110 11100111 11000011 11000011 11000011",
+  Y: "11000011 11000011 11000011 11100111 01100110 00111100 00011000 00011000 00011000 00011000 00011000 00011000",
+  2: "00111100 01111110 11100111 11000011 00000011 00000111 00001110 00011100 00111000 01110000 11111111 11111111",
+  7: "11111111 11111111 00000011 00000111 00000110 00001110 00001100 00011100 00011000 00011000 00011000 00011000",
+  ":": "00 00 00 11 11 00 00 00 11 11 00 00", ",": "000 000 000 000 000 000 000 000 000 011 011 110",
+  "/": "000011 000011 000011 000110 000110 001100 001100 011000 011000 110000 110000 110000", "'": "11 11 11 10 00 00 00 00 00 00 00 00",
 };
 
+// The bullet: a disc of LEDs with the W left dark, since a yellow train's
+// letter is black
+const SIZE = 32;
+const TOP = 7;
+const TALL = 18;
+const inW = (x, y) => {
+  const t = (y - TOP) / (TALL - 1);
+  if (t < 0 || t > 1) return false;
+  const i = x < SIZE / 2 ? x : SIZE - 1 - x;
+  return [4 + t * 4.4, 14.4 - t * 6].some((left) => i >= Math.round(left) && i < Math.round(left) + 3);
+};
+const bullet = Array.from({ length: SIZE }, (_, y) =>
+  Array.from({ length: SIZE }, (_, x) => (Math.hypot(x - 15.5, y - 15.5) < 16.1 && !inW(x, y) ? "1" : "0")).join(""));
 
-const PITCH = 6; // five columns and a gap
-const CORNERS = [[0, 0, 1, 1], [4, 0, -1, 1], [0, 6, 1, -1], [4, 6, -1, -1]];
+// Text is measured in its own, finer dots. The bullet's are 1.42 times as big.
+const COARSE = 1.42;
+const HEIGHT = SIZE * COARSE;
+const TEXT_X = Math.ceil(HEIGHT);
+const COLS = 158;
+const ROWS = 29;
+const TEXT_Y = Math.round((HEIGHT - ROWS) / 2) - 2;
 
-// Lit cells, a hair apart, with the outside corners cut on the diagonal
-function letters(text, start) {
-  return [...text].map((letter, i) => {
-    const rows = glyphs[letter]?.split(" ");
-    if (!rows) return "";
-    const x0 = (start + i) * PITCH;
-    const cells = rows.flatMap((row, y) => [...row].map((on, x) => (on === "1" ? `M${x0 + x + 0.04} ${y + 0.04}h.92v.92h-.92z` : "")));
-    const cuts = CORNERS.map(([x, y, dx, dy]) => {
-      if (rows[y][x] === "1" || rows[y][x + dx] !== "1" || rows[y + dy][x] !== "1") return "";
-      const inner = [x0 + x + (dx > 0 ? 1 : 0), y + (dy > 0 ? 1 : 0)];
-      return `M${inner[0]} ${inner[1]}v${-dy * 0.96}L${inner[0] - dx * 0.96} ${inner[1]}z`;
-    });
-    return [...cells, ...cuts].join("");
-  }).join("");
-}
-
-const tint = (i, tiles) => {
-  const out = Math.min(1, Math.abs(i - (tiles - 1) / 2) / (tiles / 2));
-  return `hsl(${Math.round(12 + 96 * out ** 1.3)} 72% ${(13.5 - 3 * out + (i % 3)).toFixed(1)}%)`;
+// A long line closes up its letters, as the real sign does.
+const fit = (line) => {
+  const text = typeset(line, font, { gap: 2, space: 7 });
+  return text.width <= COLS - 2 ? text : typeset(line, font, { gap: 1, space: 5 });
 };
 
-const W = "M0 0H20L31 84L41 22H59L69 84L80 0H100L83 130H59L50 74L41 130H17Z";
-
-export default function WindowSign({ messages, tiles = 29 }) {
+export default function WindowSign({ messages }) {
   return (
-    <div className="window-sign" role="img" aria-label={messages.join(". ")}>
-      <svg className="glyph" viewBox="-14 -12 128 154">
-        <defs><clipPath id="lit"><path d={W} /></clipPath></defs>
-        <rect x="-14" y="-12" width="128" height="154" fill="#0d2a10" />
-        <path className="lit" d={W} />
-        <path clipPath="url(#lit)" className="mesh" d="M-10 26H110M-10 52H110M-10 78H110M-10 104H110M10 0V130M25 0V130M50 0V130M75 0V130M90 0V130M0 0L50 130M50 0L100 130M100 0L50 130M50 0L0 130" />
-      </svg>
-      <svg className="tiles" viewBox={`-0.5 -0.9 ${tiles * PITCH} 8.8`}>
-        {Array.from({ length: tiles }, (_, i) => <rect key={i} x={i * PITCH - 0.35} y="-0.6" width="5.7" height="8.2" fill={tint(i, tiles)} />)}
-        {messages.map((m, i) => (
-          <path key={m} className="lit message" style={{ "--n": i }} d={letters(m.toUpperCase(), Math.round((tiles - m.length) / 2))} />
-        ))}
+    <div className="window-sign" role="img" aria-label={messages.map((m) => m.join(" ")).join(". ")}>
+      <svg viewBox={`0 0 ${TEXT_X + COLS} ${HEIGHT.toFixed(2)}`}>
+        <defs>
+          <pattern id="off" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx="0.5" cy="0.5" r="0.26" fill="#59625f" /></pattern>
+        </defs>
+        <g transform={`scale(${COARSE})`}>
+          <rect width={SIZE} height={SIZE} fill="#1b1e1e" />
+          <rect width={SIZE} height={SIZE} fill="url(#off)" />
+          <circle cx="16" cy="16" r="15.2" fill="#050607" />
+          <path className="yellow" d={dots(bullet)} />
+        </g>
+        <g transform={`translate(${TEXT_X} ${TEXT_Y})`}>
+          <rect width={COLS} height={ROWS} fill="#1b1e1e" />
+          <rect width={COLS} height={ROWS} fill="url(#off)" />
+          {messages.map((lines, i) => (
+            <path
+              key={lines[0]}
+              className="white message"
+              style={{ "--n": i }}
+              d={lines.map((line, row) => {
+                const text = fit(line.toUpperCase());
+                return text.draw(Math.round((COLS - text.width) / 2), 1 + row * 15);
+              }).join("")}
+            />
+          ))}
+        </g>
       </svg>
     </div>
   );
