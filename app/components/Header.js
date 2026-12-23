@@ -16,7 +16,7 @@ export default function Header() {
   return (
     <header className="header">
       <div className="wrap">
-        <Go href="/" className="mark" aria-label={profile.name}><NameBullets /></Go>
+        <Go href="/" className="mark"><span className="said">{profile.name}</span><NameBullets /></Go>
         <nav aria-label="Main">
           {lines.map((l) => (
             <Go key={l.id} href={l.href} aria-current={here === l.id ? "page" : undefined}>
