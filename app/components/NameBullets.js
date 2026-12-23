@@ -1,10 +1,10 @@
 import { profile } from "@/app/data/site";
 
 // His name in route bullets, after the band of circles at 72 St on the Second
-// Avenue Subway: two letters to a circle, each in an MTA trunk line color, with
-// black letters on yellow, as on the real trains.
+// Avenue Subway: two letters to a circle, a word to a row, each circle in an MTA
+// trunk line color, with black letters on yellow, as on the real trains.
 const YELLOW = "#fccc0a";
-const colors = ["#0039a6", "#ff6319", "#00933c", YELLOW, "#b933ad", "#ee352e"];
+const colors = ["#0039a6", "#ff6319", "#00933c", YELLOW, "#b933ad", "#ff6319"];
 
 export default function NameBullets() {
   let n = 0;
