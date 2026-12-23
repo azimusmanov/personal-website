@@ -151,13 +151,16 @@ h1, h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 .about dt { font-weight: 700; }
 .about dd { color: var(--soft); }
 
-/* Work: the side sign of an R211 */
+/* Work: the side sign of an R211, in its steel frame */
 .window-sign {
-  max-width: 53rem;
-  margin: clamp(1.75rem, 4vw, 3.25rem) auto clamp(0.25rem, 1vw, 0.75rem);
+  --frame: clamp(0.5rem, 1.7vw, 1.3rem);
+  max-width: min(56rem, 100% - 8px);
+  margin: clamp(2rem, 4vw, 3.25rem) auto clamp(0.5rem, 1vw, 0.75rem);
   padding: clamp(0.8rem, 2.8vw, 2.1rem) clamp(0.7rem, 2.4vw, 1.75rem);
-  border-radius: clamp(1.4rem, 4.4vw, 3.5rem);
-  background: #050607;
+  border: var(--frame) solid transparent;
+  border-radius: calc(clamp(1.4rem, 4.4vw, 3.5rem) + var(--frame));
+  background: linear-gradient(#050607, #050607) padding-box, linear-gradient(170deg, #e6e8e7, #d0d3d2 45%, #c3c6c5) border-box;
+  box-shadow: 0 0 0 1px #6f7371, 0 0 0 clamp(3px, 0.5vw, 6px) #9da19f, 0 0 0 clamp(4px, 0.58vw, 7px) #686c6a;
 }
 .window-sign svg { display: block; width: 100%; height: auto; }
 .window-sign path { fill: none; stroke-linecap: round; }
