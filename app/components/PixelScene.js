@@ -1,12 +1,11 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { isStill, subscribe } from "@/app/lib/motion";
-import { hudsonYards } from "@/app/scenes/hudson-yards";
 import { lakefill } from "@/app/scenes/lakefill";
 
 const FRAME = 1000 / 20;
 
-const scenes = { lakefill, hudsonYards };
+const scenes = { lakefill };
 
 // A small canvas scaled up with hard edges, filling its parent. It only runs
 // while it's on screen.
