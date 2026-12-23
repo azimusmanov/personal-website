@@ -9,7 +9,7 @@ export default function Route({ jobs }) {
       <ol>
         {jobs.map((job) => (
           <li key={job.id} id={job.id} className={job.upcoming ? "station soon" : "station"}>
-            <div className="plate">
+            <div className="plate shine">
               <h2>{job.company}</h2>
               {job.logo && <Image src={job.logo} alt="" width={72} height={44} />}
             </div>

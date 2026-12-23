@@ -26,7 +26,7 @@ export default function Contact() {
         <ul className="exits">
           {exits.map(([label, href]) => (
             <li key={label} className="hung">
-              <a href={href} {...external}><span className="arrow" aria-hidden="true">↗</span>{label}</a>
+              <a className="shine" href={href} {...external}><span className="arrow" aria-hidden="true">↗</span>{label}</a>
             </li>
           ))}
         </ul>

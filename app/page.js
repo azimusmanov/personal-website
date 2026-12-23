@@ -2,7 +2,7 @@ import Bullet from "@/app/components/Bullet";
 import Entrance from "@/app/components/Entrance";
 import Go from "@/app/components/Go";
 import Page from "@/app/components/Page";
-import SystemMap, { PocketMap } from "@/app/components/SystemMap";
+import StripMap from "@/app/components/StripMap";
 import { profile } from "@/app/data/site";
 
 export default function Home() {
@@ -12,8 +12,7 @@ export default function Home() {
 
       <section className="wrap mapped" aria-labelledby="map-h">
         <h2 id="map-h">The map</h2>
-        <SystemMap />
-        <PocketMap />
+        <StripMap />
       </section>
 
       <section className="wrap about" aria-labelledby="about-h">

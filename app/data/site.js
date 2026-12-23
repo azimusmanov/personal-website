@@ -154,6 +154,7 @@ export const projects = [
     description:
       "A pixel-art trivia game with seven timed questions, where rarer correct answers take you deeper. Includes typo-tolerant answer matching and a live leaderboard.",
     tags: ["Next.js", "TypeScript", "Redis"],
+    link: "https://nidion.azimusmanov.com",
   },
   {
     id: "imn",

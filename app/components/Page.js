@@ -16,7 +16,7 @@ export default function Page({ id, next, children }) {
         <main id="main">{children}</main>
         <div className="wrap">
           {line && (
-            <nav aria-label="Next page"><Go href={line.href} className="transfer">
+            <nav aria-label="Next page"><Go href={line.href} className="transfer shine">
               <span className="small">Transfer to</span>
               <Bullet id={next} />
               <b>{line.label}</b>

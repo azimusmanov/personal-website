@@ -2,6 +2,7 @@ import { profile } from "@/app/data/site";
 import { lines } from "@/app/data/lines";
 import Bullet from "./Bullet";
 import Go from "./Go";
+import PixelScene from "./PixelScene";
 
 // Looking down the stairs from the sidewalk: the treads get closer together and
 // narrower the further down they are.
@@ -80,6 +81,7 @@ export default function Entrance() {
   const [school, minor] = profile.tagline.split(/(?<=\.) /);
   return (
     <section className="entrance" aria-label="Introduction">
+      <PixelScene name="lakefill" />
       <div className="gate">
         <Lamp />
         <Lamp />
