@@ -1,28 +1,45 @@
 import { jobs, otherWork, projects } from "@/app/data/site";
 import { stationName } from "@/app/data/short";
 import { lineOf } from "@/app/data/lines";
+import { dots, typeset } from "@/app/lib/dots";
 import Go from "./Go";
 
-// The home page's strip map. One shuttle runs from high school to the hub, and
-// every other line starts there. Stops read oldest first, outward from the hub.
+// The home page's strip map, drawn like the one over the doors of an R142: wide
+// bands with an LED in each stop. One shuttle runs from high school to the hub,
+// and every other line starts there. Stops read oldest first, outward from it.
 const stopsOn = (line, items) => [...items].reverse().map((item) => ({ line, item }));
 const work = stopsOn("work", jobs);
 const outside = stopsOn("outside", otherWork);
 const builds = stopsOn("builds", projects);
 
 const HIGH_SCHOOL = "Horace Greeley High School";
-const HUB = "Northwestern";
+const HUB = ["McCormick School", "of Engineering"];
 
-// The arrow from the 1970 NYCTA Graphics Standards Manual, pointing right and
-// centered on the circle it's constructed in: 45 degree arms as wide as the
-// shaft, cut square at the ends.
-const ARROW = "M-291 -60.5 H63.5 L-30 -154 L56 -240 L296 0 L56 240 L-30 154 L63.5 60.5 H-291 Z";
+// The direction lamp: the arrow from the 1970 NYCTA Graphics Standards Manual
+// and its label, both set out in LEDs.
+const ARROW = [
+  "000000001100000", "000000011110000", "000000011111000", "000000001111100", "111111111111110", "111111111111111",
+  "111111111111110", "000000001111100", "000000011111000", "000000011110000", "000000001100000",
+];
+const ARROW_DOWN = [...ARROW[0]].map((_, i) => ARROW.map((row) => row[i]).join(""));
+const label = typeset("Direction", {
+  D: "11110 10001 10001 10001 10001 10001 11110",
+  i: "1 0 1 1 1 1 1",
+  r: "0000 0000 1011 1100 1000 1000 1000",
+  e: "00000 00000 01110 10001 11111 10000 01110",
+  c: "0000 0000 0111 1000 1000 1000 0111",
+  t: "0100 0100 1110 0100 0100 0100 0011",
+  o: "00000 00000 01110 10001 10001 10001 01110",
+  n: "00000 00000 10110 11001 10001 10001 10001",
+});
 
-function Direction({ x, y, gap = 108, turn = 0 }) {
+// Sits with its bottom left corner at x, y. The LEDs are `pitch` apart.
+function Direction({ x, y, pitch, down }) {
+  const arrow = down ? ARROW_DOWN : ARROW;
+  const top = -arrow.length;
   return (
-    <g className="direction">
-      <text x={x} y={y}>Direction</text>
-      <path d={ARROW} transform={`translate(${x + gap} ${y - 5}) rotate(${turn}) scale(0.072)`} aria-hidden="true" />
+    <g className="direction" role="img" aria-label="Direction" transform={`translate(${x} ${y}) scale(${pitch})`}>
+      <path d={label.draw(0, top + (arrow.length - 7) / 2) + dots(arrow, label.width + 4, top)} />
     </g>
   );
 }
@@ -46,7 +63,13 @@ function Shuttle({ x, y }) {
   );
 }
 
-const Dot = ({ x, y, next }) => <circle className={next ? "dot next" : "dot"} cx={x} cy={y} r="7.5" />;
+// An LED in its hole in the band
+const Dot = ({ x, y, next, r = 8 }) => (
+  <g className={next ? "lamp next" : "lamp"}>
+    <circle className="socket" cx={x} cy={y} r={r} />
+    <circle className="led" cx={x} cy={y} r={r * 0.64} />
+  </g>
+);
 
 // Desktop: left to right, names on the slant.
 function Wide() {
@@ -56,22 +79,23 @@ function Wide() {
   const columns = { work: 102, outside: 140, builds: 63.75 };
   const at = (line, i) => first + i * columns[line];
   const soon = work.findIndex((s) => s.item.upcoming);
-  const slant = (x, y) => `translate(${x + 3} ${y - 18}) rotate(-45)`;
+  const slant = (x, y) => `translate(${x} ${y - 19}) rotate(-45)`;
 
   return (
-    <svg className="wide" viewBox="0 0 1180 468">
+    <svg className="wide" viewBox="0 0 1180 480">
       <g aria-hidden="true">
         <path className="track shuttle" d={`M100 ${rows.outside} H${hub}`} />
-        <path className="track work" d={`M${hub} 229 H411 Q422 229 428 220 L507 107 Q515 96 529 96 H${at("work", soon - 1)}`} />
-        <path className="track work soon" d={`M${at("work", soon - 1)} 96 H${at("work", soon)}`} />
+        <path className="track work" d={`M${hub} 232 H388 Q398 232 405 225 L527 103 Q534 96 544 96 H${at("work", soon - 1)}`} />
+        <path className="track work soon" d={`M${at("work", soon - 1) + 12} 96 H${at("work", soon) - 12}`} />
+        <circle className="pad work" cx={at("work", soon)} cy="96" r="12" />
         <path className="track outside" d={`M${hub} ${rows.outside} H${at("outside", outside.length - 1)}`} />
-        <path className="track builds" d={`M${hub} 295 H411 Q422 295 428 304 L501 409 Q509 420 523 420 H${at("builds", builds.length - 1)}`} />
-        <rect className="hub" x={hub - 18} y={rows.outside - 58} width="36" height="116" rx="18" />
+        <path className="track builds" d={`M${hub} 292 H388 Q398 292 405 299 L519 413 Q526 420 536 420 H${at("builds", builds.length - 1)}`} />
+        <rect className="hub" x={hub - 12} y="220" width="24" height="84" rx="12" />
       </g>
 
-      <g className="border">
-        <path d="M232 336 V200 L382 50" aria-hidden="true" />
-        <g transform="translate(382 50) rotate(-45)">
+      <g className="divider">
+        <path d="M215 318 V240 Q215 232 221 226 L387 60" aria-hidden="true" />
+        <g transform="translate(387 60) rotate(-45)">
           <text y="-8" textAnchor="end">HIGH SCHOOL</text>
           <text y="19" textAnchor="end">UNIVERSITY</text>
         </g>
@@ -80,7 +104,10 @@ function Wide() {
       <Shuttle x={40} y={rows.outside} />
       <Dot x={100} y={rows.outside} />
       <text className="name" transform={slant(100, rows.outside)}>{HIGH_SCHOOL}</text>
-      <text className="name hub-name" x={hub} y={rows.outside + 92} textAnchor="middle">{HUB}</text>
+      <text className="name hub-name" textAnchor="middle">
+        <tspan x={hub - 44} y="338">{HUB[0]}</tspan>{" "}
+        <tspan x={hub - 44} y="361">{HUB[1]}</tspan>
+      </text>
 
       {[work, outside, builds].map((stops) => stops.map(({ line, item }, i) => (
         <Go key={item.id} href={`/${line}#${item.id}`} className="stop">
@@ -94,7 +121,7 @@ function Wide() {
       <End line="outside" x={at("outside", outside.length - 1) + 48} y={rows.outside} />
       <End line="builds" x={at("builds", builds.length - 1) + 48} y={rows.builds} />
 
-      <Direction x={266} y={427} />
+      <Direction x={14} y={466} pitch={4} />
     </svg>
   );
 }
@@ -114,26 +141,30 @@ function Tall() {
     <svg className="tall" viewBox={`0 0 372 ${height}`}>
       <g aria-hidden="true">
         <path className="track shuttle" d={`M${hub} 80 V217`} />
-        <path className="track work" d={`M95 217 V243 Q95 252 89 258 L27 320 Q20 327 20 337 V${at(soon - 1)}`} />
-        <path className="track work soon" d={`M20 ${at(soon - 1)} V${at(soon)}`} />
+        <path className="track work" d={`M104 217 V243 Q104 252 98 258 L27 329 Q20 336 20 346 V${at(soon - 1)}`} />
+        <path className="track work soon" d={`M20 ${at(soon - 1) + 10} V${at(soon) - 10}`} />
+        <circle className="pad work" cx="20" cy={at(soon)} r="10" />
         <path className="track outside" d={`M${hub} 217 V${at(outside.length - 1)}`} />
-        <path className="track builds" d={`M161 217 V243 Q161 252 167 258 L247 338 Q254 345 254 355 V${at(builds.length - 1)}`} />
-        <rect className="hub" x={hub - 55} y="200" width="110" height="34" rx="17" />
+        <path className="track builds" d={`M152 217 V243 Q152 252 158 258 L247 347 Q254 354 254 364 V${at(builds.length - 1)}`} />
+        <rect className="hub" x={hub - 34} y="206" width="68" height="22" rx="11" />
       </g>
 
-      <g className="border">
+      <g className="divider">
         <path d="M10 136 H362" aria-hidden="true" />
         <text x="358" y="127" textAnchor="end">HIGH SCHOOL</text>
         <text x="358" y="155" textAnchor="end">UNIVERSITY</text>
       </g>
 
       <Shuttle x={hub} y={28} />
-      <Dot x={hub} y={80} />
+      <Dot x={hub} y={80} r={7} />
       <text className="name">
         <tspan x={hub + 18} y="78">Horace Greeley</tspan>{" "}
         <tspan x={hub + 18} y="96">High School</tspan>
       </text>
-      <text className="name hub-name" x={hub + 66} y="223">{HUB}</text>
+      <text className="name hub-name">
+        <tspan x={hub + 42} y="214">{HUB[0]}</tspan>{" "}
+        <tspan x={hub + 42} y="233">{HUB[1]}</tspan>
+      </text>
 
       {[work, outside, builds].map((stops) => stops.map(({ line, item }, i) => {
         const x = columns[line];
@@ -141,7 +172,7 @@ function Tall() {
         return (
           <Go key={item.id} href={`/${line}#${item.id}`} className="stop" aria-label={stationName(item)}>
             <rect className="hit" x={x - 16} y={at(i) - 24} width="112" height="48" />
-            <Dot x={x} y={at(i)} next={item.upcoming} />
+            <Dot x={x} y={at(i)} next={item.upcoming} r={7} />
             <text className="name">
               {name.map((row, k) => (
                 <tspan key={row} x={x + 15} y={at(i) + 5 + (k - (name.length - 1) / 2) * 17}>{row}</tspan>
@@ -155,7 +186,7 @@ function Tall() {
       <End line="outside" x={columns.outside} y={at(outside.length - 1) + 50} />
       <End line="builds" x={columns.builds} y={at(builds.length - 1) + 50} />
 
-      <Direction x={8} y={172} gap={93} turn={90} />
+      <Direction x={8} y={height - 8} pitch={2.4} down />
     </svg>
   );
 }

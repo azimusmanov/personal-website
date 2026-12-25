@@ -109,13 +109,18 @@ h1, h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 .strip .outside { --c: var(--outside); }
 .strip .builds { --c: var(--builds); }
 .strip .shuttle { --c: #808183; }
-.track { fill: none; stroke: var(--c); stroke-width: 16; }
-.track.soon { stroke-dasharray: 9 7; }
-.hub { fill: var(--sign); stroke: #fff; stroke-width: 7; }
-.dot { fill: var(--amber); stroke: #000; stroke-width: 3; }
-.dot.next { fill: var(--red); }
+.track { fill: none; stroke: var(--c); stroke-width: 24; stroke-linecap: round; }
+.track.soon { stroke-linecap: butt; stroke-dasharray: 12 6; stroke-dashoffset: 12; }
+.pad { fill: var(--c); }
+/* White, as an express stop is on the map */
+.hub { fill: #fff; stroke: #000; stroke-width: 2; }
+.socket { fill: #0b0b0b; }
+.led { fill: var(--amber); }
+.lamp.next .led { fill: var(--red); }
+.strip .tall .track { stroke-width: 20; }
+.strip .tall .track.soon { stroke-dasharray: 5 5; stroke-dashoffset: 5; }
 .strip .name { font-size: 17px; }
-.strip .hub-name { font-size: 21px; }
+.strip .hub-name { font-size: 19px; }
 .end circle { fill: var(--c); }
 .strip .end text { fill: #fff; font-size: 23px; }
 .strip .end.work text { fill: #000; }
@@ -123,17 +128,15 @@ a.end:hover circle { stroke: #fff; stroke-width: 3; }
 .hit { fill: transparent; }
 .stop:hover .name { text-decoration: underline; text-underline-offset: 4px; }
 .strip a:focus-visible { outline: none; }
-.stop:focus-visible .dot { stroke: #fff; stroke-width: 4; }
+.stop:focus-visible .socket { stroke: #fff; stroke-width: 3; }
 .stop:focus-visible .name { fill: var(--amber); text-decoration: underline; }
 a.end:focus-visible circle { stroke: #fff; stroke-width: 5; }
-.border path { fill: none; stroke: #e9e9ec; stroke-width: 2; }
-.strip .border text { font-size: 16px; letter-spacing: 0.04em; }
-.strip .direction text { fill: var(--amber); font-size: 19px; }
+.divider path { fill: none; stroke: #e9e9ec; stroke-width: 2; }
+.strip .divider text { font-size: 16px; letter-spacing: 0.04em; }
+.direction path { fill: none; stroke: var(--amber); stroke-linecap: round; stroke-width: 0.86; }
 .strip .tall .name { font-size: 15px; }
-.strip .tall .hub-name { font-size: 19px; }
-.strip .tall .direction text { font-size: 16px; }
-.strip .tall .border text { font-size: 14px; }
-.direction path { fill: var(--amber); }
+.strip .tall .hub-name { font-size: 16px; }
+.strip .tall .divider text { font-size: 14px; }
 
 /* Work: the side sign of an R211, in its steel frame */
 .window-sign {
