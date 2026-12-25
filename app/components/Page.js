@@ -14,20 +14,22 @@ export default function Page({ id, next, children }) {
     <ViewTransition enter={slide} exit={slide} default="none">
       <div className={`page ${id}`}>
         <main id="main">{children}</main>
-        <div className="wrap">
-          {line && (
-            <nav aria-label="Next page"><Go href={line.href} className="transfer">
-              <span className="small">Transfer to</span>
-              <Bullet id={next} />
-              <b>{line.label}</b>
-              <span className="arrow" aria-hidden="true">→</span>
-            </Go></nav>
-          )}
-          <footer>
-            <span>© 2026 AU</span>
-            <Motion />
-          </footer>
-        </div>
+        {id !== "home" && (
+          <div className="wrap">
+            {line && (
+              <nav aria-label="Next page"><Go href={line.href} className="transfer">
+                <span className="small">Transfer to</span>
+                <Bullet id={next} />
+                <b>{line.label}</b>
+                <span className="arrow" aria-hidden="true">→</span>
+              </Go></nav>
+            )}
+            <footer>
+              <span>© 2026 AU</span>
+              <Motion />
+            </footer>
+          </div>
+        )}
       </div>
     </ViewTransition>
   );

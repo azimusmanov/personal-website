@@ -100,56 +100,40 @@ h1, h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 .directory a:hover .bullet { scale: 1.1; }
 
 /* Home: the strip map */
-.mapped { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
-.strip { overflow: hidden; border-radius: 6px; background: var(--sign); color: #f4f4f6; }
-.readout { padding: 1.1rem 1.5rem 0; color: var(--amber); font-family: var(--font-led), monospace; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 900; font-variation-settings: "ROND" 100; line-height: 1.2; }
-.readout b { font-weight: 900; }
-.strip-scroll { overflow-x: auto; scrollbar-width: none; }
-.strip-scroll::-webkit-scrollbar { display: none; }
-.strip-line { min-width: 62rem; padding: 0 0.75rem 0.5rem; }
-.strip svg { display: block; width: 100%; height: auto; }
-.strip text { font-weight: 700; }
-.name { fill: #f4f4f6; font-size: 16px; transition: fill 0.4s; }
-.past .name { fill: #8f8f99; }
-.here .name { fill: var(--amber); }
-.stop:hover .name { fill: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.stop:focus-visible { outline: none; }
-.stop:focus-visible .socket { stroke: #fff; stroke-width: 3; }
-.change { fill: #33333a; }
-.short { fill: #dcdce2; font-size: 9.5px; letter-spacing: -0.02em; }
+.mapped { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+.strip { padding: 1rem 0.5rem; border-radius: 6px; background: var(--sign); color: #f4f4f6; }
+.strip svg { display: block; width: 100%; height: auto; overflow: visible; }
+.strip .tall { display: none; }
+.strip text { fill: #f4f4f6; font-weight: 700; }
 .strip .work { --c: var(--work); }
 .strip .outside { --c: var(--outside); }
 .strip .builds { --c: var(--builds); }
-.cap { fill: var(--c); }
-.bar { fill: none; stroke: var(--c); stroke-width: 14; }
-.bar.soon { stroke-dasharray: 6 5; }
-.socket { fill: #0c0c0d; }
-.led { fill: #fff; transition: fill 0.3s; }
-.led.off { fill: #4a4a52; }
-.led.now { fill: var(--amber); animation: blink 0.65s steps(2, jump-none) infinite alternate; }
-@keyframes blink { from { opacity: 1; } to { opacity: 0.3; } }
-.sections { position: relative; height: 2.75rem; }
-.sections a { position: absolute; display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-size: 0.95rem; font-weight: 700; white-space: nowrap; }
-.sections a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
-.sections .bullet { font-size: 0.8rem; }
-.key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-inline: 1.5rem; padding: 0.8rem 0 0.95rem; border-top: 1px solid rgb(255 255 255 / 0.16); color: #a9a9b2; font-size: 0.8125rem; }
-.key span { display: inline-flex; align-items: center; gap: 0.4rem; }
-.key i { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #33333a; color: #dcdce2; font-size: 0.625rem; font-style: normal; font-weight: 700; }
-
-/* Home: the lake, as if through the window under the map */
-.lake { position: relative; height: clamp(12rem, 23vw, 19rem); margin-top: 0.75rem; overflow: hidden; border: 5px solid var(--sign); border-radius: 6px; }
-.pixels { position: absolute; top: 0; left: 0; max-width: none; image-rendering: pixelated; }
-
-.about { display: grid; gap: 2.5rem; padding-top: clamp(2rem, 5vw, 4rem); }
-.about h2 { font-size: clamp(1.75rem, 3.4vw, 2.25rem); }
-.about p { max-width: 36rem; margin-top: 1rem; }
-/* A piece of the map's paper */
-.paper { --ink: #1c1a17; --soft: #5e5548; --hair: rgb(60 45 25 / 0.2); background: var(--card); color: var(--ink); }
-.about dl { align-self: start; padding: 0.5rem 1.5rem; border-radius: 4px; }
-.about dl > div { display: grid; gap: 0 1.25rem; padding: 0.95rem 0; }
-.about dl > div + div { border-top: 1px solid var(--hair); }
-.about dt { font-weight: 700; }
-.about dd { color: var(--soft); }
+.strip .shuttle { --c: #808183; }
+.track { fill: none; stroke: var(--c); stroke-width: 16; }
+.track.soon { stroke-dasharray: 9 7; }
+.hub { fill: var(--sign); stroke: #fff; stroke-width: 7; }
+.dot { fill: var(--amber); stroke: #000; stroke-width: 3; }
+.dot.next { fill: var(--red); }
+.strip .name { font-size: 17px; }
+.strip .hub-name { font-size: 21px; }
+.end circle { fill: var(--c); }
+.strip .end text { fill: #fff; font-size: 23px; }
+.strip .end.work text { fill: #000; }
+a.end:hover circle { stroke: #fff; stroke-width: 3; }
+.hit { fill: transparent; }
+.stop:hover .name { text-decoration: underline; text-underline-offset: 4px; }
+.strip a:focus-visible { outline: none; }
+.stop:focus-visible .dot { stroke: #fff; stroke-width: 4; }
+.stop:focus-visible .name { fill: var(--amber); text-decoration: underline; }
+a.end:focus-visible circle { stroke: #fff; stroke-width: 5; }
+.border path { fill: none; stroke: #e9e9ec; stroke-width: 2; }
+.strip .border text { font-size: 16px; letter-spacing: 0.04em; }
+.strip .direction text { fill: var(--amber); font-size: 19px; }
+.strip .tall .name { font-size: 15px; }
+.strip .tall .hub-name { font-size: 19px; }
+.strip .tall .direction text { font-size: 16px; }
+.strip .tall .border text { font-size: 14px; }
+.direction path { fill: var(--amber); }
 
 /* Work: the side sign of an R211, in its steel frame */
 .window-sign {
@@ -309,7 +293,7 @@ footer button:hover { color: var(--ink); text-decoration: underline; text-underl
   .header nav .bullet { font-size: 0.875rem; }
   .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .tab { display: inline; }
-  .page:not(.home) footer { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+  .page footer { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
   /* Dots this small need to touch to look lit. */
   .yellow, .white { stroke-width: 1.12; }
   /* The screen scrolls away under the header, and the LEDs stay. */
@@ -330,9 +314,15 @@ footer button:hover { color: var(--ink); text-decoration: underline; text-underl
   .directory { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 1.5rem; }
   .directory a { gap: 0.5rem; font-size: clamp(0.95rem, 4.3vw, 1.2rem); white-space: nowrap; }
   .directory a:last-child { position: absolute; top: 1.35rem; right: var(--gutter); font-size: 1rem; }
-  .readout { padding-inline: 1.1rem; }
-  .key { gap: 0.35rem 0.9rem; margin-inline: 1.1rem; }
-  .strip-line { padding-inline: 0.35rem; }
+}
+/* The sideways map's names get too small below this, so it turns on its side */
+@media (max-width: 63.99rem) {
+  .strip .wide { display: none; }
+  .strip .tall { display: block; max-width: 29rem; margin-inline: auto; }
+}
+@media (max-width: 47.99rem) {
+  .mapped { padding-inline: 0; }
+  .strip { border-radius: 0; padding-inline: 0.25rem; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
 }
 /* Too short to share with the display */
 @media (max-height: 34rem) {
@@ -343,13 +333,9 @@ footer button:hover { color: var(--ink); text-decoration: underline; text-underl
   .stops > li { grid-template-columns: minmax(12rem, 4fr) 7fr 5.5rem; }
   .builds .stops > li { grid-template-columns: minmax(12rem, 4fr) 8fr; }
   .stops img { justify-self: end; }
-  .about dl > div { grid-template-columns: 7rem 1fr; }
-  .about dt { grid-row: 1 / span 9; }
-  .about dd { grid-column: 2; }
 }
 @media (min-width: 64rem) {
   .rolls > li { grid-template-columns: 27rem 1fr; gap: 3rem; }
-  .about { grid-template-columns: 1fr 1fr; gap: 4.5rem; }
 }
 
 /* Between pages: the old one pulls out, the next one pulls in, and the header
