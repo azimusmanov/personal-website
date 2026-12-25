@@ -8,6 +8,6 @@ Built with Next.js and Tailwind CSS. Deployed on Cloudflare Pages.
 
 - **Framework**: Next.js (App Router)
 - **Styling**: Tailwind CSS
-- **Fonts**: Geist Sans + Geist Mono
+- **Fonts**: Roboto + Saira Semi Condensed
 - **Deployment**: Cloudflare Pages
 
