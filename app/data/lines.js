@@ -3,6 +3,7 @@ export const lines = [
   { id: "work", href: "/work", letter: "W", label: "Work" }, // Broadway
   { id: "outside", href: "/outside", letter: "T", label: "Outside of tech", tab: "Outside" }, // Second Avenue
   { id: "builds", href: "/builds", letter: "B", label: "Builds" }, // Sixth Avenue
+  { id: "gallery", href: "/gallery", letter: "G", label: "Gallery" }, // Crosstown
   { id: "contact", href: "/contact", letter: "C", label: "Contact" }, // Eighth Avenue
 ];
 

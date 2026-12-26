@@ -17,6 +17,7 @@
   --outside: #00add0;
   --builds: #ff6319;
   --contact: #0039a6;
+  --gallery: #6cbe45;
   --bar: 6rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --sans: "Helvetica Neue", Helvetica, var(--font-sans), Arial, sans-serif;
@@ -50,10 +51,12 @@ h1, h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 .bullet.outside { background: var(--outside); }
 .bullet.builds { background: var(--builds); }
 .bullet.contact { background: var(--contact); }
+.bullet.gallery { background: var(--gallery); }
 .page.work { --line: var(--work); }
 .page.outside { --line: var(--outside); }
 .page.builds { --line: var(--builds); }
 .page.contact { --line: var(--contact); }
+.page.gallery { --line: var(--gallery); }
 
 /* Header */
 .header { position: sticky; top: 0; z-index: 20; background: var(--sign); color: var(--paper); view-transition-name: header; }
@@ -232,6 +235,26 @@ a.end:focus-visible circle { stroke: #fff; stroke-width: 5; }
 .job img[src*="kumon"] { filter: invert(1); }
 .job :is(.does, .tags) { grid-column: 1 / -1; }
 
+/* Gallery: station signs over car cards */
+.gallery-wall { display: grid; gap: clamp(2.5rem, 4.5vw, 3.5rem); padding-block: clamp(2rem, 4vw, 3.25rem); }
+.gallery-wall section { scroll-margin-top: calc(var(--bar) + 1rem); }
+.station { position: relative; padding: 1.15rem 1.1rem 0.75rem; background: var(--sign); color: #fff; font-size: clamp(1.35rem, 3vw, 1.75rem); letter-spacing: -0.02em; }
+.station::before { content: ""; position: absolute; inset: 0.5rem 0 auto; height: 2px; background: #fff; }
+.cards { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+.card { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; padding: 0.75rem 0.75rem 1rem; background: var(--sign); overflow-wrap: anywhere; }
+.art { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; margin-bottom: 0.45rem; background: #17181a; color: var(--soft); }
+.art img { object-fit: contain; }
+.card h3, .card .name { font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+.source { color: var(--soft); font-size: 0.9375rem; }
+.source a { text-decoration: underline; text-underline-offset: 0.2em; }
+.card .note { font-size: 1rem; }
+.empty { border: 2px dashed rgb(246 234 218 / 0.28); }
+.empty p { color: var(--soft); }
+/* One empty card says enough where they'd stack */
+@media (max-width: 39.99rem) { .empty ~ .empty { display: none; } }
+@media (min-width: 40rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .empty ~ .empty ~ .empty { display: none; } }
+@media (min-width: 64rem) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .empty ~ .empty ~ .empty { display: flex; } }
+
 /* Contact: a bus stop */
 .bus-stop {
   --no: #d8344f;
@@ -285,7 +308,7 @@ footer button:hover { color: var(--ink); text-decoration: underline; text-underl
     position: fixed;
     inset: auto 0 0;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 0;
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--sign);
@@ -326,6 +349,11 @@ footer button:hover { color: var(--ink); text-decoration: underline; text-underl
 @media (max-width: 47.99rem) {
   .mapped { padding-inline: 0; }
   .strip { border-radius: 0; padding-inline: 0.25rem; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+}
+/* Five lines only just fit across a small tablet */
+@media (min-width: 48rem) and (max-width: 55.99rem) {
+  .header .wrap, .header nav { gap: 0.7rem; }
+  .header a { gap: 0.4rem; }
 }
 /* Too short to share with the display */
 @media (max-height: 34rem) {

@@ -8,7 +8,7 @@ export const metadata = { title: "Builds · Azim Usmanov" };
 
 export default function Builds() {
   return (
-    <Page id="builds" next="contact">
+    <Page id="builds" next="gallery">
       <header className="display">
         <div className="wrap">
           <Find>
