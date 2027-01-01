@@ -110,7 +110,7 @@ export const otherWork = [
     period: "Sep 2026 – Dec 2026",
     location: "Evanston, IL · On-site",
     tags: ["Teaching", "Programming"],
-    classes: ["GEN_ENG 151", "CompSCI 310"],
+    classes: ["GEN_ENG 151", "COMP_SCI 310"],
     description:
       "TA for GEN_ENG 151: Honors Programming for Engineers. Supported first-year students through office hours, debugging, and grading.",
   },
