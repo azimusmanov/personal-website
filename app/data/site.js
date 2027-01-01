@@ -33,6 +33,7 @@ export const jobs = [
     company: "BCG X",
     role: "Incoming Forward Deployed AI Engineer",
     period: "Starting Sep 2027",
+    starts: "2027-09-13",
     location: "New York, NY",
     upcoming: true,
     tags: [],

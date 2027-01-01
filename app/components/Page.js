@@ -1,6 +1,7 @@
 import { ViewTransition } from "react";
 import { lineOf } from "@/app/data/lines";
 import Bullet from "./Bullet";
+import ChimeToggle from "./ChimeToggle";
 import Go from "./Go";
 import Motion from "./Motion";
 
@@ -26,7 +27,10 @@ export default function Page({ id, next, children }) {
             )}
             <footer>
               <span>© 2026 AU</span>
-              <Motion />
+              <div className="switches">
+                <ChimeToggle />
+                <Motion />
+              </div>
             </footer>
           </div>
         )}

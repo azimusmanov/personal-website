@@ -1,12 +1,16 @@
 import Bullet from "@/app/components/Bullet";
+import Countdown from "@/app/components/Countdown";
 import Go from "@/app/components/Go";
 import NameSign from "@/app/components/NameSign";
 import Page from "@/app/components/Page";
 import StripMap from "@/app/components/StripMap";
 import { lines } from "@/app/data/lines";
-import { links, profile } from "@/app/data/site";
+import { jobs, links, profile } from "@/app/data/site";
+import { monthsUntil } from "@/app/lib/countdown";
 
 export default function Home() {
+  const next = jobs.find((job) => job.upcoming && job.starts);
+
   return (
     <Page id="home">
       <header className="sign">
@@ -22,6 +26,8 @@ export default function Home() {
           </nav>
         </div>
       </header>
+
+      {next && <div className="wrap arrivals"><Countdown job={next} built={monthsUntil(next.starts)} /></div>}
 
       <div className="wrap mapped"><StripMap /></div>
     </Page>
