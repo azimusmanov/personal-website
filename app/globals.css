@@ -77,10 +77,20 @@ h1, h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 .tab { display: none; }
 
 /* The black sign each page opens with */
-.sign { position: relative; background: var(--sign); color: var(--paper); border-bottom: 6px solid var(--line, var(--sign)); }
+.sign { position: relative; background: var(--sign); color: var(--paper); }
 .sign > .wrap { padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem); }
 .sign h1 { display: flex; align-items: center; gap: 0.32em; font-size: clamp(2.1rem, 5.4vw, 3.75rem); letter-spacing: -0.04em; }
 .sign h1 .bullet { font-size: 0.68em; }
+/* The tile band under a page's sign: white wall tiles between two courses in
+   the line's color */
+.tiles {
+  --tile: 0.875rem;
+  height: calc(var(--tile) * 4 + 2px);
+  background:
+    linear-gradient(90deg, #8d867b 2px, transparent 2px) 50% 0 / var(--tile) 100%,
+    linear-gradient(#8d867b 2px, transparent 2px) 0 0 / 100% var(--tile),
+    linear-gradient(var(--line) var(--tile), #ded5c4 var(--tile) calc(var(--tile) * 3), var(--line) calc(var(--tile) * 3));
+}
 .sub { color: #cfc4b4; font-size: clamp(1rem, 1.5vw, 1.125rem); }
 .sign h1 + .sub { margin-top: 0.7rem; }
 
@@ -178,7 +188,7 @@ a.end:focus-visible circle { stroke: #fff; stroke-width: 5; }
 
 /* Builds: the FIND display from an R160 car. It stays up while the list below
    moves the train along. */
-.display { position: sticky; top: var(--bar); z-index: 10; padding-block: 0.75rem 1.25rem; border-bottom: 6px solid var(--line); background: var(--sign); color: var(--paper); }
+.display { position: sticky; top: var(--bar); z-index: 10; padding-top: 0.75rem; background: var(--sign); color: var(--paper); }
 .find {
   --slot: 4.75rem;
   --first: 12rem;
@@ -216,7 +226,8 @@ a.end:focus-visible circle { stroke: #fff; stroke-width: 5; }
 .ticks span { position: absolute; top: 0.95rem; left: calc(var(--first) + (var(--i) - 1) * var(--slot) - 0.7rem); font-size: 0.72rem; font-weight: 400; white-space: nowrap; }
 .ticks span::before { content: ""; position: absolute; top: -0.5rem; left: 0.4rem; width: 1.5rem; height: 4px; background: #85888f; transform: rotate(var(--tilt)); transform-origin: 0 50%; }
 .ticks b { font-size: 1.05rem; font-weight: 500; }
-.builds .stops > li { scroll-margin-top: 21.25rem; }
+.display .tiles { --tile: 0.5rem; margin-top: 1rem; }
+.builds .stops > li { scroll-margin-top: 22.75rem; }
 .stops > li::before { transition: background 0.3s; }
 .stops > li[data-here]::before { background: var(--line); }
 
@@ -311,7 +322,13 @@ a:hover > .arrow { translate: 5px; }
 .page { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar)); }
 .page.home { min-height: 100svh; }
 .page > .wrap { margin-top: auto; }
-.transfer { display: flex; align-items: center; gap: 0.7rem; margin-top: 1rem; padding-block: 1.35rem; border-top: 1px solid var(--hair); font-size: clamp(1.1rem, 2vw, 1.3rem); letter-spacing: -0.02em; }
+.way-out { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; margin-top: 1rem; padding-block: 1.35rem; border-top: 1px solid var(--hair); }
+.way-out nav { flex: 1 1 17rem; }
+.transfer { display: flex; align-items: center; gap: 0.7rem; min-height: 3.25rem; font-size: clamp(1.1rem, 2vw, 1.3rem); letter-spacing: -0.02em; }
+.exit { position: relative; display: inline-flex; align-items: center; gap: 0.6rem; padding: 1rem 1.4rem 0.7rem 1.1rem; background: var(--sign); color: #fff; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.exit::before { content: ""; position: absolute; inset: 0.4rem 0 auto; height: 2px; background: #fff; }
+.exit svg { width: 1.25em; fill: currentColor; }
+.exit:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .transfer .small { color: var(--soft); }
 .transfer:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; padding-bottom: 1.25rem; color: var(--soft); font-size: 0.9rem; }
@@ -342,6 +359,9 @@ footer button:hover { color: var(--ink); text-decoration: underline; text-underl
   .yellow, .white { stroke-width: 1.12; }
   /* The screen scrolls away under the header, and the LEDs stay. */
   .display { top: calc(var(--bar) - 7.25rem); padding-block: 0; }
+  .display .tiles { margin-top: 0; }
+  .tiles { --tile: 0.6875rem; }
+  .display .tiles { --tile: 0.5rem; }
   .display .wrap { padding-inline: 0; }
   .find { --slot: 3.7rem; --first: 8.9rem; grid-template: 7.25rem 11rem / 1fr; height: auto; border: 0; }
   .lcd { margin: 0; padding: 1rem var(--gutter); }
@@ -354,7 +374,7 @@ footer button:hover { color: var(--ink); text-decoration: underline; text-underl
   .transfers { font-size: 0.88rem; }
   .ticks span { font-size: 0.6rem; }
   .ticks b { font-size: 0.85rem; }
-  .builds .stops > li { scroll-margin-top: 11.9rem; }
+  .builds .stops > li { scroll-margin-top: 13.4rem; }
   .directory { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 1.5rem; }
   .directory a { gap: 0.5rem; font-size: clamp(0.95rem, 4.3vw, 1.2rem); white-space: nowrap; }
   .directory a:last-child { position: absolute; top: 1.35rem; right: var(--gutter); font-size: 1rem; }

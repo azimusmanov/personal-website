@@ -2,6 +2,7 @@ import { ViewTransition } from "react";
 import { lineOf } from "@/app/data/lines";
 import Bullet from "./Bullet";
 import ChimeToggle from "./ChimeToggle";
+import ExitSign from "./ExitSign";
 import Go from "./Go";
 import Motion from "./Motion";
 
@@ -17,14 +18,17 @@ export default function Page({ id, next, children }) {
         <main id="main">{children}</main>
         {id !== "home" && (
           <div className="wrap">
-            {line && (
-              <nav aria-label="Next page"><Go href={line.href} className="transfer">
-                <span className="small">Transfer to</span>
-                <Bullet id={next} />
-                <b>{line.label}</b>
-                <span className="arrow" aria-hidden="true">→</span>
-              </Go></nav>
-            )}
+            <div className="way-out">
+              <ExitSign />
+              {line && (
+                <nav aria-label="Next page"><Go href={line.href} className="transfer">
+                  <span className="small">Transfer to</span>
+                  <Bullet id={next} />
+                  <b>{line.label}</b>
+                  <span className="arrow" aria-hidden="true">→</span>
+                </Go></nav>
+              )}
+            </div>
             <footer>
               <span>© 2026 AU</span>
               <div className="switches">
